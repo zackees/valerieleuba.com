@@ -107,6 +107,7 @@ for (const control of $$("[data-step]")) {
 }
 
 function show(content, view) {
+  panel.onkeydown = null;
   dialog.className = view;
   panel.innerHTML = content;
   if (!dialog.open) dialog.showModal();
@@ -168,10 +169,18 @@ if (guides) {
   });
 }
 
-function showHome(home, fromSaved) {
+function showHome(home, fromSaved, index = 0) {
+  const photo = home.photos?.[index] || {
+    src: `../assets/home-${home.id}.webp`, alt: `${home.title} in ${home.area}`
+  };
   show(`<div class="detail-image">
-      <img src="../assets/home-${home.id}.webp" alt="${home.title} in ${home.area}">
+      <img src="${photo.src}" alt="${photo.alt}">
       ${favorite(home)}
+      ${home.photos ? `<div class="photo-controls" role="group" aria-label="Property photos">
+        <button aria-label="Previous photo" data-direction="-1">${icon("arrow")}</button>
+        <span role="status">${index + 1} / ${home.photos.length}</span>
+        <button aria-label="Next photo" data-direction="1">${icon("arrow")}</button>
+      </div>` : ""}
     </div>
     <div class="content">
       <p class="kicker">Sample home · ${home.area}</p>
@@ -188,6 +197,24 @@ function showHome(home, fromSaved) {
         ${fromSaved ? '<button class="link" data-action="saved">Back to saved</button>' : ""}
       </div>
     </div>`, "detail");
+  if (home.photos) {
+    const image = $(".detail-image img", panel);
+    function stepPhoto(direction) {
+      index = (index + direction + home.photos.length) % home.photos.length;
+      const next = home.photos[index];
+      image.src = next.src;
+      image.alt = next.alt;
+      $(".photo-controls span", panel).textContent = `${index + 1} / ${home.photos.length}`;
+    }
+    for (const button of $$(".photo-controls button", panel)) {
+      button.onclick = () => stepPhoto(Number(button.dataset.direction));
+    }
+    panel.onkeydown = event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === "ArrowLeft") stepPhoto(-1);
+      if (event.key === "ArrowRight") stepPhoto(1);
+    };
+  }
   const note = $(".home-note textarea", panel);
   if (note) {
     note.value = homeNotes.get(home) || "";
@@ -466,7 +493,7 @@ document.addEventListener("click", event => {
   const { action, save, home, tour, info, inquiry } = button.dataset;
   const property = homes.find(item => item.id === (save || home || tour || info));
   if (save) toggleSaved(property, button);
-  if (home) showHome(property, dialog.open && dialog.classList.contains("favorites"));
+  if (home) showHome(property, dialog.open && dialog.classList.contains("favorites"), Number(button.dataset.photo || 0));
   if (info) showInquiry("info", property);
   if (tour) showInquiry("tour", property);
   if (inquiry) showInquiry(inquiry);

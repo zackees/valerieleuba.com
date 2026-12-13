@@ -119,37 +119,151 @@ footer { color: var(--text); background: #0b1014; padding-bottom: 90px }
 #grid, .feed-end, #no-results { width: min(90%, 950px); margin: auto }
 #grid { padding: 0; list-style: none }
 .feed-home {
+  --inset: clamp(22px, 2.8vw, 40px);
   position: relative;
   border-radius: 14px;
   overflow: hidden;
   background: var(--sand);
   margin-top: 26px;
   scroll-margin-top: 96px;
+  color: white;
 }
 .open-home {
   display: block;
   width: 100%;
-  position: relative;
-  height: clamp(400px, min(62vw, 73svh), 680px);
-  color: white;
+  height: clamp(425px, min(62vw, 73svh), 680px);
   text-align: left;
 }
 .open-home:focus-visible { outline-offset: -4px }
-.open-home img { height: 100%; object-fit: cover; transition: transform .7s }
-.open-home::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 44%, #070b1061 64%, #070b10ed) }
-.caption, .view-details { position: absolute; bottom: clamp(20px, 2.8vw, 42px); z-index: 1 }
-.caption { left: clamp(20px, 2.8vw, 42px); text-shadow: 0 1px 8px #0008 }
+.open-home img { height: 100%; object-fit: cover }
+.open-home::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%, #070b1073 68%, #070b10f5);
+}
+.caption, .view-details { position: absolute; bottom: var(--inset); z-index: 1 }
+.caption {
+  left: var(--inset);
+  right: calc(var(--inset) + 212px);
+  text-shadow: 0 1px 8px #0009;
+  pointer-events: none;
+}
 .neighborhood { font-size: 17px; font-weight: 500 }
-.caption .price { font-size: clamp(40px, 4vw, 68px); margin: 12px 0 0; line-height: 1 }
-.view-details { right: 4%; display: flex; align-items: center; gap: 10px; font-weight: 600 }
-.view-details svg { width: 18px }
-.feed-home .favorite { background: #10151ab8; backdrop-filter: blur(6px); width: 46px; height: 46px; inset: 20px 20px auto auto }
+.price-window {
+  position: relative;
+  overflow: hidden;
+  height: clamp(68px, 6.1vw, 86px);
+  margin-block: 2px;
+}
+.price-flip {
+  --flipped: 0;
+  display: block;
+  height: 100%;
+  pointer-events: auto;
+  text-align: left;
+  text-shadow: inherit;
+}
+.price-flip:focus-visible { outline-offset: -3px }
+.price-flip[aria-pressed="true"] { --flipped: 1; width: 100% }
+.price-flip .price, .highlight {
+  transition: transform .46s cubic-bezier(.22,.68,.23,1), opacity .32s;
+  pointer-events: none;
+}
+.price-flip .price {
+  font-size: clamp(42px, 4vw, 68px);
+  line-height: 1;
+  padding-top: .12em;
+  transform-origin: center top;
+  transform: perspective(460px) translateY(calc(-120% * var(--flipped))) rotateX(calc(80deg * var(--flipped)));
+  opacity: calc(1 - var(--flipped));
+}
+.highlight {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  font: italic 400 clamp(25px, 2.55vw, 35px)/1.08 var(--display);
+  letter-spacing: -.015em;
+  text-wrap: balance;
+  transform: translateY(calc(105% * (1 - var(--flipped))));
+  opacity: var(--flipped);
+}
+.view-details {
+  right: var(--inset);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 56px;
+  padding: 0 25px;
+  border-radius: 40px;
+  color: var(--surface);
+  background: var(--text);
+  box-shadow: 0 4px 20px #0003;
+  font-size: 18px;
+  font-weight: 600;
+  transition: background .2s;
+}
+.view-details:hover, .open-home:focus-visible .view-details { background: var(--accent) }
+.view-details svg { width: 22px; height: 22px }
+.feed-home .favorite { background: #10151ab8; backdrop-filter: blur(6px); width: 46px; height: 46px; inset: 20px auto auto 20px }
 .feed-home .favorite svg { width: 23px; height: 23px }
+.photo-rail {
+  position: absolute;
+  right: 22px;
+  top: 24px;
+  display: grid;
+  gap: 12px;
+  grid-template-rows: repeat(4, minmax(0,1fr));
+  width: clamp(94px, min(10vw, 14svh), 126px);
+  height: min(72%, 378px);
+  transition: opacity .25s, transform .32s ease-out;
+}
+.photo-rail button {
+  border-radius: 10px;
+  border: 2px solid #ffffffdb;
+  overflow: hidden;
+  box-shadow: 0 9px 25px 5px #080e1959, 0 1px 5px #060d1773;
+  background: var(--sand);
+}
+.photo-rail img { width: 100%; height: 100%; object-fit: cover }
+.photo-rail button:hover, .photo-rail button:focus-visible { border-color: var(--accent) }
+@media (hover: hover) and (pointer: fine) {
+  .feed-home:not(:hover, :has(:focus-visible)) .photo-rail {
+    opacity: 0;
+    transform: translateX(12px);
+    pointer-events: none;
+  }
+  .price-flip:hover { --flipped: 1 }
+}
 #no-results, .feed-end { text-align: center; padding: 40px 0 }
 .feed-end { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap }
-@media (hover: hover) {
-  .open-home:hover img { transform: scale(1.025) }
+
+/* The detail card keeps the selected feed photo. */
+.detail { width: min(655px, 94%) }
+.detail-image img { aspect-ratio: 1.65 }
+.detail::backdrop { backdrop-filter: blur(5px) }
+.photo-controls {
+  position: absolute;
+  inset: auto 14px 14px auto;
+  display: flex;
+  align-items: center;
+  background: #0d141bd9;
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
 }
+.photo-controls button { width: 44px; height: 44px; border-radius: 50% }
+.photo-controls button:first-child svg { transform: rotate(180deg) }
+.photo-controls button:hover { color: var(--accent) }
+.photo-controls svg { width: 18px }
+@media (prefers-reduced-motion: no-preference) {
+  .detail[open] { animation: show-detail .35s cubic-bezier(.2,.75,.24,1) }
+  .detail[open]::backdrop { animation: dim .3s }
+}
+@keyframes show-detail { from { opacity: 0; transform: translateY(28px) } }
+@keyframes dim { from { opacity: 0 } }
 
 /* Conversation drawer */
 .chat-launch {
@@ -264,11 +378,17 @@ footer { color: var(--text); background: #0b1014; padding-bottom: 90px }
 @media (max-width: 760px) {
   #grid { width: 100% }
   .feed-home { margin-top: 10px; border-radius: 0 }
-  .open-home { height: clamp(370px, 65svh, 660px) }
-  .caption { bottom: 22px }
+  .open-home { height: clamp(450px, 70svh, 660px) }
+  .open-home::after { background: linear-gradient(transparent 36%, #070b1080 64%, #070b10fa) }
+  .caption { bottom: 82px; right: 20px }
+  .price-window { height: 60px }
+  .highlight { font-size: clamp(20px, 5.45vw, 26px) }
   .specs { font-size: 14px }
-  .view-details { font-size: 0; bottom: 86px; right: 20px }
-  .view-details svg { width: 24px; height: 24px }
+  .view-details { min-height: 46px; padding: 0 20px; gap: 12px; font-size: 16px; left: var(--inset); right: auto }
+  .view-details svg { width: 19px }
+  .photo-rail { inset: 16px 16px auto auto; height: min(54%, 298px, 100% - 226px); width: clamp(75px, 21vw, 99px); gap: 9px }
+  .photo-rail button { border-radius: 8px }
+  .feed-home .favorite { inset: 16px auto auto 16px }
   .chat-launch { padding: 11px 15px; font-size: 14px }
 }
 @media (max-width: 560px) {
