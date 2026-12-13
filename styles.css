@@ -467,3 +467,5 @@ dd { font-weight: 600; white-space: pre-line }
 }
 .demo-grid a:hover { background: #e8e8e8 }
 .demo-return { display: inline-block; margin-right: 22px; font-size: 15px }
+.demo-grid a img { height: auto; border-radius: 2px }
+.demo-grid a span { padding-top: 8px }
