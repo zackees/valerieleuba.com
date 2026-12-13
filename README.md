@@ -4,7 +4,7 @@
 
 ## Explore Demo three
 
-1. Try the Morning, Sunset and Dusk controls. Visitors who prefer reduced motion start with the scene paused.
+1. Choose **Morning**. The gulls glide for three seconds before flapping. At six seconds, a hummingbird approaches the yellow flowers. **Sunset** brings a faster flock and a soft amber glow to the pollen at 30% of daylight opacity. **Dusk** fades out both birds and pollen. Visitors who prefer reduced motion start with the scene paused.
 2. Choose **Buy a home** to reach the inline search. Filter by location, price, bedrooms and bathrooms. **Save my search** carries those filters into a buyer inquiry.
 3. Choose **Message me now** beside Valerie’s profile. The online indicator and connection are simulated. Type a question while connecting. After ten seconds a scripted assistant offers help. Choose **Use sample details**, **Save contact** and **View lead in CRM** to see the conversation in the demo inbox.
 4. Browse the 12 fictional homes. After the fourth home, the chat bubble becomes a **Chat with me** tab along the right edge. On narrow screens it docks at the bottom, clear of the photo previews. It reopens the same conversation. The sticky filters update the search above. Larger result sets repeat as you scroll. Turn off **Auto-load** to reach the footer.
@@ -45,4 +45,5 @@ Check `node --check site.js`, then exercise the walkthrough on a phone and deskt
 - [California DRE record](https://www2.dre.ca.gov/publicasp/pplinfo.asp?License_id=01352071) and [public agent profile](https://www.realtor.com/realestateagents/5b466856ccbf080014bb1e9b) for professional background.
 - East Bay Regional Park District guides for [Tilden](https://www.ebparks.org/parks/tilden), the [Lafayette–Moraga Trail](https://www.ebparks.org/trails/interpark/lafayette-moraga) and [Crown Beach](https://www.ebparks.org/parks/crown-beach).
 - [Original generated illustrations and sample home images](ARTWORK.md). The landscapes are artistic interpretations.
+- [Bird animation and rendering notes](ARTWORK.md#demo-three-bird-flight). The hummingbird adapts a [vinish.dev model](https://vinish.dev/free-3d-models/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) using [wing measurements from Hightower et al.](https://zenodo.org/records/4586751).
 - Newsreader and DM Sans from Google Fonts, hosted locally with their [SIL Open Font Licenses](assets/fonts/).
