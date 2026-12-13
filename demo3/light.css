@@ -65,8 +65,10 @@
 .day .button:hover { background: #ffedce; color: var(--pine); border-color: #ffedce }
 .day .tools .button { gap: 14px }
 .welcome {
+  position: absolute;
+  inset: auto 0 42%;
   text-align: center;
-  padding: 62px 12px 88px;
+  padding: 0 12px;
   text-shadow: 0 2px 24px #10182447;
 }
 .welcome p {
@@ -78,13 +80,14 @@
 }
 .welcome h1 {
   margin: .29em 0 .3em;
-  font-size: clamp(86px, 9.6vw, 195px);
+  font-size: clamp(86px, min(9.6vw, 16svh), 195px);
   letter-spacing: -.04em;
   line-height: 1;
 }
 .welcome em { white-space: nowrap }
 .welcome .actions { justify-content: center }
 .day-controls {
+  grid-row: 3;
   position: relative;
   margin-bottom: clamp(28px, 5svh, 72px);
 }
@@ -142,7 +145,6 @@
 }
 .scroll svg { transform: rotate(90deg); width: 18px }
 @media (prefers-reduced-motion: no-preference) {
-  .day:not(.paused) .panorama img { transition: opacity 2s cubic-bezier(.35, .1, .35, .95) }
   .day:not(.paused) .scroll svg { animation: drift 2.4s ease-in-out infinite }
   .day .welcome > * { animation: greet .9s cubic-bezier(.2, .7, .3, 1) both }
   .day .welcome h1 { animation-delay: .07s }
@@ -168,19 +170,23 @@
   .day { min-height: 620px }
   .day .brand span { font-size: 28px }
   .day .brand small { font-size: 8px }
-  .panorama img { object-position: 55% 50% }
+  .panorama img { object-position: 46% 50% }
   .panorama::after {
     background: linear-gradient(180deg, #08162282, #101c2b78 42%, #101c2b20 65%, #090e15ba), #0510171a;
   }
-  .welcome { padding: 44px 12px 62px }
+  .welcome { bottom: 43% }
   .welcome p { font-size: clamp(9px, 2.5vw, 12px); letter-spacing: .17em }
-  .welcome h1 { font-size: clamp(64px, 17.4vw, 103px); margin: .38em 0; line-height: .9 }
+  .welcome h1 { font-size: clamp(56px, min(17.4vw, 17svh - 55px), 103px); margin: .38em 0; line-height: .9 }
   .welcome em { display: block }
   .day .button { gap: 12px }
   .day-controls { margin-bottom: 106px }
   .light-controls { justify-content: center; gap: clamp(16px, 4vw, 28px) }
   .light-controls button { font-size: 13px; gap: 5px }
   .light-controls svg { width: 17px; height: 17px }
+}
+@media (max-aspect-ratio: 5/4) {
+  .panorama img:first-child { object-position: 13% 50% }
+  .welcome { bottom: min(54%, 100% - 306px) }
 }
 @media (max-width: 375px) {
   .light-controls { gap: 12px }
