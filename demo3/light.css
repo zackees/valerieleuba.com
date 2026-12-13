@@ -1,0 +1,236 @@
+/* A photographic edition of the shared property and lead experience. */
+:root {
+  --pine: #232d32;
+  --ivory: #fbf9f5;
+  --sand: #eeeae2;
+  --muted: #566065;
+  --hover: #404d53;
+  --line: #dbd9d4;
+  --rust: #954b29;
+  --width: min(90%, 1700px);
+}
+
+.day {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  height: 100svh;
+  min-height: max(620px, 46vw);
+  background: #202530;
+  color: white;
+}
+.panorama, .panorama-layer, .panorama::after, .panorama img, .panorama canvas {
+  position: absolute;
+  inset: 0;
+}
+.panorama {
+  z-index: -1;
+  overflow: hidden;
+}
+.panorama-layer {
+  transform-origin: 40% 64%;
+  will-change: transform;
+}
+.panorama-layer img, .panorama canvas {
+  width: 100%;
+  height: 100%;
+}
+.panorama img {
+  object-fit: cover;
+  object-position: 46% 62%;
+}
+.panorama img:not(:first-child) { opacity: 0 }
+.panorama::after {
+  content: "";
+  background:
+    linear-gradient(180deg, rgba(4, 12, 20, .51), transparent 24%, transparent 66%, rgba(10, 16, 20, .72)),
+    radial-gradient(ellipse 64% 48% at 50% 44%, rgba(14, 16, 24, .52), transparent),
+    rgba(5, 13, 20, .11);
+}
+.day header { border-color: #ffffff52 }
+.brand span { font-size: clamp(32px, 2.6vw, 48px) }
+.brand small { letter-spacing: .265em; font-weight: 500 }
+.day :focus-visible { outline-color: #ffca84 }
+.day nav > *:hover, .day .saved:hover { color: #ffe4b5 }
+.day .button {
+  font-weight: 500;
+  gap: 20px;
+  border-color: #fff;
+  box-shadow: 0 2px 10px #030e1614;
+}
+.day .button.primary { color: var(--pine); background: white }
+.day .button.secondary { color: white; background: #0a111b4f; backdrop-filter: blur(10px) }
+.day .button:hover { background: #ffedce; color: var(--pine); border-color: #ffedce }
+.day .tools .button { gap: 14px }
+.welcome {
+  text-align: center;
+  padding: 62px 12px 88px;
+  text-shadow: 0 2px 24px #10182447;
+}
+.welcome p {
+  letter-spacing: .23em;
+  text-transform: uppercase;
+  font-size: clamp(11px, .94vw, 18px);
+  font-weight: 600;
+  text-shadow: 0 1px 10px #0a0f14;
+}
+.welcome h1 {
+  margin: .29em 0 .3em;
+  font-size: clamp(86px, 9.6vw, 195px);
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+.welcome em { white-space: nowrap }
+.welcome .actions { justify-content: center }
+.day-controls {
+  position: relative;
+  margin-bottom: clamp(28px, 5svh, 72px);
+}
+.light-controls, .light-controls button, .scroll { display: flex; align-items: center }
+.light-controls { gap: clamp(18px, 2vw, 34px) }
+.light-controls button {
+  color: #f8f5ecda;
+  text-shadow: 0 1px 6px #04080a;
+  position: relative;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.light-controls button:hover, .light-controls [aria-pressed="true"] { color: white }
+.light-controls [data-light]::after {
+  position: absolute;
+  content: "";
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #ffd897;
+  transform: scaleX(0);
+  transition: transform .45s;
+}
+.light-controls [aria-pressed="true"]::after { transform: scaleX(1) }
+.light-controls [aria-pressed="true"] svg { color: #ffd897 }
+.light-controls svg { width: 18px; height: 18px; stroke-width: 1.6 }
+#playback svg { width: 44px; height: 44px }
+#playback circle {
+  stroke-width: 1.3;
+  stroke: #ffffff63;
+}
+#playback circle + circle {
+  stroke: #fff;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+#playback path { stroke: #fff; stroke-width: 2.5 }
+#playback .play { display: none; fill: white; stroke-width: 1.4 }
+.paused #playback .play { display: block }
+.paused #playback .pause { display: none }
+.scroll {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  gap: 15px;
+}
+.scroll svg { transform: rotate(90deg); width: 18px }
+@media (prefers-reduced-motion: no-preference) {
+  .day:not(.paused) .panorama img { transition: opacity 2s cubic-bezier(.35, .1, .35, .95) }
+  .day:not(.paused) .scroll svg { animation: drift 2.4s ease-in-out infinite }
+  .day .welcome > * { animation: greet .9s cubic-bezier(.2, .7, .3, 1) both }
+  .day .welcome h1 { animation-delay: .07s }
+  .day .welcome .actions { animation-delay: .14s }
+}
+@keyframes drift {
+  50% { transform: translateY(6px) rotate(90deg) }
+}
+@keyframes greet {
+  from { opacity: 0; transform: translateY(20px) }
+}
+
+#homes.section { padding-block: clamp(60px, 7vw, 130px) }
+#homes .picture { border-radius: 5px }
+#homes .picture img { aspect-ratio: 1.18 }
+#homes .price { font-size: clamp(28px, 2.6vw, 48px) }
+#about {
+  text-align: left;
+  background: var(--sand);
+  padding-block: clamp(52px, 6vw, 110px);
+}
+.story {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(40px, 6vw, 110px);
+  align-items: center;
+}
+.story-picture { overflow: hidden; border-radius: 5px; height: 100%; min-height: 34vw }
+#about .story-picture img { object-fit: cover; object-position: 70% 50%; width: 100%; height: 100%; margin: 0 }
+#about .story-copy p { margin-inline: 0; font-size: clamp(16px, 1.2vw, 21px) }
+#about .story-copy .kicker { font-size: 12px; margin-bottom: 24px }
+#about h2 { margin-bottom: 28px }
+footer { padding-bottom: 104px }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #homes .home, .story-copy {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+    #about .story-picture img {
+      animation: tilt linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes rise {
+  from { opacity: .4; transform: translateY(32px) }
+}
+@keyframes tilt {
+  from { transform: scale(1.2) translateY(-7%) }
+  to { transform: scale(1.2) translateY(7%) }
+}
+
+@media (max-width: 1130px) {
+  .scroll { left: 57% }
+}
+@media (max-width: 970px) {
+  .day nav { color: var(--pine) }
+  .day nav > *:hover { color: var(--rust) }
+  .day nav :focus-visible { outline-color: var(--rust) }
+  .scroll { display: none }
+}
+@media (max-width: 740px) {
+  .day { min-height: 620px }
+  .day .brand span { font-size: 28px }
+  .day .brand small { font-size: 8px }
+  .panorama img { object-position: 55% 50% }
+  .panorama::after {
+    background: linear-gradient(180deg, #08162282, #101c2b78 42%, #101c2b20 65%, #090e15ba), #0510171a;
+  }
+  .welcome { padding: 44px 12px 62px }
+  .welcome p { font-size: clamp(9px, 2.5vw, 12px); letter-spacing: .17em }
+  .welcome h1 { font-size: clamp(64px, 17.4vw, 103px); margin: .38em 0; line-height: .9 }
+  .welcome em { display: block }
+  .day .button { gap: 12px }
+  .day-controls { margin-bottom: 106px }
+  .light-controls { justify-content: center; gap: clamp(16px, 4vw, 28px) }
+  .light-controls button { font-size: 13px; gap: 5px }
+  .light-controls svg { width: 17px; height: 17px }
+  .story { grid-template-columns: 1fr; gap: 14px }
+  #about .story-picture img { aspect-ratio: 1.3 }
+  #about h2 { margin-bottom: 18px }
+  #homes .picture img { aspect-ratio: 1.5 }
+}
+@media (max-width: 375px) {
+  .light-controls { gap: 12px }
+  .light-controls button { font-size: 12px }
+  #playback svg { width: 37px; height: 37px }
+  .day .button { gap: 9px; font-size: 13px; padding-inline: 13px }
+}

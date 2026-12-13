@@ -39,11 +39,39 @@ const homes = [
     description: "A stone path lined with grasses leads to a wood-clad hillside retreat. Wide windows frame the rolling hills from the kitchen and living room."
   }
 ];
-const featured = homes.slice(0, 3);
+const mapStops = $$(".marker[data-stop]");
+const featured = mapStops.length
+  ? mapStops.map(pin => homes.find(home => home.id === pin.dataset.stop))
+  : homes.slice(0, 3);
 const saved = new Set();
-const leads = [];
+const demo = document.body.dataset.demo;
+const leadKey = demo && `valerie-demo-${demo}-leads`;
+const leads = restoreLeads();
+const homeNotes = new Map();
 const dialog = $("dialog");
 const panel = $("#panel");
+
+// The newer prototypes keep the inbox in the current browser tab across reloads.
+function restoreLeads() {
+  if (!leadKey) return [];
+  try {
+    const records = JSON.parse(sessionStorage.getItem(leadKey) || "[]");
+    return records.map(record => ({ ...record, details: new Map(record.details) }));
+  } catch {
+    return [];
+  }
+}
+
+function storeLeads() {
+  if (!leadKey) return;
+  try {
+    const records = leads.map(lead => ({ ...lead, details: [...lead.details] }));
+    if (records.length) sessionStorage.setItem(leadKey, JSON.stringify(records));
+    else sessionStorage.removeItem(leadKey);
+  } catch {
+    // The in-memory inbox still works when browser storage is unavailable.
+  }
+}
 
 function setMenu(open) {
   $(".menu").setAttribute("aria-expanded", open);
@@ -112,27 +140,31 @@ function listing(home) {
     ${favorite(home)}
   </article>`;
 }
+const featuredHeading = $("#homes-heading").textContent;
 $("#grid").innerHTML = featured.map(listing).join("");
 $("#show-all").onclick = e => {
   const button = e.currentTarget;
   const expand = button.getAttribute("aria-expanded") === "false";
   button.setAttribute("aria-expanded", expand);
   button.innerHTML = (expand ? "Show featured" : "View all homes") + icon("arrow");
-  $("#homes-heading").textContent = expand ? "All homes" : "Featured homes";
+  $("#homes-heading").textContent = expand ? "All homes" : featuredHeading;
   $("#grid").innerHTML = (expand ? homes : featured).map(listing).join("");
 };
 
-$("#guides").innerHTML = featured.map((home, index) => `
-  <details name="places" ${index === 0 ? "open" : ""}>
-    <summary>${home.area}</summary>
-    <p>${home.guide}</p>
-    <button class="link" data-home="${home.id}">Explore a local home ${icon("arrow")}</button>
-  </details>`).join("");
-$$("details").forEach((guide, i) => {
-  guide.ontoggle = () => {
-    if (guide.open) $(".guide-scene").src = `../assets/${featured[i].id}${document.body.dataset.artwork}.webp`;
-  };
-});
+const guides = $("#guides");
+if (guides) {
+  guides.innerHTML = featured.map((home, index) => `
+    <details name="places" ${index === 0 ? "open" : ""}>
+      <summary>${home.area}</summary>
+      <p>${home.guide}</p>
+      <button class="link" data-home="${home.id}">Explore a local home ${icon("arrow")}</button>
+    </details>`).join("");
+  $$("details", guides).forEach((guide, i) => {
+    guide.ontoggle = () => {
+      if (guide.open) $(".guide-scene").src = `../assets/${featured[i].id}${document.body.dataset.artwork}.webp`;
+    };
+  });
+}
 
 function showHome(home, fromSaved) {
   show(`<div class="detail-image">
@@ -145,11 +177,19 @@ function showHome(home, fromSaved) {
       <p class="price">${money(home.price)}</p>
       <p class="facts">${facts(home)}</p>
       <p class="description">${home.description}</p>
+      ${demo === "4" ? `<label class="home-note">What caught your eye?
+        <textarea rows="2" maxlength="360" placeholder="Add a note for your shortlist or tour"></textarea>
+      </label>` : ""}
       <div class="actions">
         <button class="button primary" data-tour="${home.id}">Request a tour ${icon("arrow")}</button>
         ${fromSaved ? '<button class="link" data-action="saved">Back to saved</button>' : ""}
       </div>
     </div>`, "detail");
+  const note = $(".home-note textarea", panel);
+  if (note) {
+    note.value = homeNotes.get(home) || "";
+    note.oninput = () => homeNotes.set(home, note.value);
+  }
 }
 
 function showSaved() {
@@ -195,7 +235,12 @@ function inquiryFields(type, home) {
   if (type === "talk") return `<label>I’m interested in<select name="intent">${options(["Buying", "Selling", "Buying and selling"])}</select></label>
       <label>What’s on your mind?<textarea name="note" rows="3" required maxlength="600" placeholder="Tell Valerie about your plans"></textarea></label>`;
   const timing = `<label>When do you plan to ${type === "buyer" ? "buy" : "sell"}?<select name="time">${options(["Just exploring", "Within 3 months", "3–6 months", "6–12 months", "In a year or more"])}</select></label>`;
-  if (type === "seller") return `<label>Property address<input name="address" required maxlength="130" placeholder="Street, city, ZIP code"></label>${timing}`;
+  if (type === "seller") {
+    const memory = demo === "4" ? `<label>What will you miss most about living here?
+      <textarea name="memory" rows="2" maxlength="500" placeholder="The Sunday suppers on our back deck…"></textarea>
+    </label>` : "";
+    return `${memory}<label>Property address<input name="address" required maxlength="130" placeholder="Street, city, ZIP code"></label>${timing}`;
+  }
   return `<div class="fields">
     <label>Location<select name="area">${options(["East Bay", "Alameda County", "Contra Costa County", ...homes.map(h => h.city).sort()])}</select></label>
     <label>Max price<select name="budget"><option value="">Any price</option>
@@ -236,6 +281,7 @@ function showInquiry(type, home) {
     fields.contact.value = type === "seller" ? "Jamie Chen" : "Alex Morgan";
     fields.email.value = type === "seller" ? "jamie@example.com" : "alex@example.com";
     if (fields.address) fields.address.value = "123 Sample Lane, Lafayette, CA 94549";
+    if (fields.memory && !fields.memory.value) fields.memory.value = "Watching the kids build forts under the oak tree.";
     if (fields.note) fields.note.value = "Could we talk about finding a home with a garden near the Bay?";
     if (fields.time) fields.time.selectedIndex = 1;
     if (type === "buyer") {
@@ -246,11 +292,11 @@ function showInquiry(type, home) {
     updateMatches();
   };
   form.oninput = () => {
-    for (const field of $$("input[required], textarea", form)) field.setCustomValidity("");
+    for (const field of $$("input[required], textarea[required]", form)) field.setCustomValidity("");
   };
   form.onsubmit = e => {
     e.preventDefault();
-    for (const field of $$("input[required], textarea", form)) {
+    for (const field of $$("input[required], textarea[required]", form)) {
       if (!field.value.trim()) {
         field.setCustomValidity("Please enter a value.");
         field.reportValidity();
@@ -263,24 +309,41 @@ function showInquiry(type, home) {
   };
 }
 
-// The demo ends here. No account tokens, network requests or persistent contacts.
+function savedHomesSummary() {
+  return [...saved].map(home => {
+    const note = homeNotes.get(home)?.trim();
+    return note ? `${home.title} — ${note}` : home.title;
+  }).join("\n");
+}
+
+function addLead({name, email, intent, source, task, details}) {
+  const lead = {
+    name, email, intent, source, task, details, done: false,
+    created: new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})
+  };
+  leads.unshift(lead);
+  storeLeads();
+  return lead;
+}
+
 function recordInquiry(type, home, data) {
   const request = inquiries[type];
   const details = new Map();
   if (home) details.set("Property", `${home.title} · ${home.area} · ${money(home.price)}`);
   if (data.address) details.set("Property", data.address);
+  if (data.memory?.trim()) details.set("What they’ll miss", data.memory.trim());
+  if (homeNotes.get(home)?.trim()) details.set("What caught their eye", homeNotes.get(home).trim());
   if (data.area) {
     details.set("Location", data.area);
     details.set("Max price", data.budget ? money(Number(data.budget)) : "Any price");
   }
   if (data.time) details.set(home ? "Tour preference" : "Timeline", data.time);
   if (data.note) details.set("Message", data.note);
-  if (data.include) details.set("Saved homes", [...saved].map(h => h.title).join(", "));
-  leads.unshift({
+  if (data.include) details.set("Saved homes", savedHomesSummary());
+  addLead({
     name: data.contact.trim(), email: data.email, details,
     intent: data.intent || (type === "seller" ? "Selling" : "Buying"),
-    source: request.source, task: request.task, done: false,
-    created: new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})
+    source: request.source, task: request.task
   });
 }
 
@@ -307,7 +370,7 @@ function showCRM(index = 0) {
   show(`<div class="content">
     <p class="kicker">Sierra Interactive · Demo</p>
     <h2 id="dialog-title">Valerie’s lead inbox</h2>
-    <p class="description">Simulated CRM. Refreshing clears all leads. No messages are sent.</p>
+    <p class="description">Simulated CRM. ${leadKey ? "Leads stay in this tab." : "Refreshing clears all leads."} No messages are sent.</p>
     ${lead ? `
       <div class="inbox">
         <div class="requests" aria-label="Inquiries"></div>
@@ -367,9 +430,13 @@ function showCRM(index = 0) {
     $(".stage").textContent = lead.done ? "Followed up" : "New lead";
   }
   setStage();
-  task.onchange = setStage;
+  task.onchange = () => {
+    setStage();
+    storeLeads();
+  };
   $("#clear").onclick = () => {
     leads.length = 0;
+    storeLeads();
     showCRM();
   };
 }
