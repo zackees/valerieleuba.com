@@ -112,9 +112,13 @@ function homeCard(home) {
     <div class="caption">
       <span class="neighborhood">${home.area}, CA</span>
       <div class="price-window">
-        <button class="price-flip" aria-pressed="false" aria-label="${money(home.price)}. Show home highlight" aria-description="${home.caption}">
-          <span class="price">${money(home.price)}</span>
-          <em class="highlight">${home.caption}</em>
+        <button class="price-toggle" type="button" aria-pressed="false"
+          aria-label="${money(home.price)}. Keep the highlight visible for ${home.title} in ${home.area}"
+          aria-description="${home.caption}">
+          <span class="price-track" aria-hidden="true">
+            <span class="price">${money(home.price)}</span>
+            <em class="highlight">${home.caption}</em>
+          </span>
         </button>
       </div>
       <span class="specs">${facts(home)}</span>
@@ -140,8 +144,8 @@ feed.addEventListener("keydown", event => {
 
 // Keep each feed card independent when a home repeats further down the page.
 feed.addEventListener("click", event => {
-  const flip = event.target.closest(".price-flip");
-  if (flip) flip.setAttribute("aria-pressed", flip.getAttribute("aria-pressed") !== "true");
+  const toggle = event.target.closest(".price-toggle");
+  if (toggle) toggle.setAttribute("aria-pressed", toggle.getAttribute("aria-pressed") !== "true");
 
   const preview = event.target.closest("[data-preview]");
   if (!preview) return;
