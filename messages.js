@@ -50,7 +50,7 @@ function openMessages(fresh = false) {
   const chat = conversation;
   show(`<div class="messenger">
     <div class="message-heading">
-      <img src="valerie.webp" alt="">
+      <img src="assets/valerie.webp" alt="">
       <div><h2 id="dialog-title">Valerie Leuba</h2><p class="message-status" role="status"></p></div>
     </div>
     <div class="thread">

@@ -1,39 +1,5 @@
 "use strict";
 
-// These homes extend the sample inventory only in the scrolling edition.
-homes.push(
-  {
-    id: "richmond", city: "Richmond", county: "Contra Costa", area: "Richmond",
-    price: 785000, beds: 2, baths: 1, size: "1,105", title: "Poppy Cottage",
-    description: "A path through a native garden leads to a tiled archway. The front terrace has room for two chairs and a morning pot of coffee."
-  },
-  {
-    id: "emeryville", city: "Emeryville", county: "Alameda", area: "Emeryville",
-    price: 865000, beds: 1, baths: 1.5, size: "1,320", title: "Bay Window Loft",
-    description: "A double-height living room looks out over the water. Exposed brick, oak floors and steel windows recall the building’s industrial roots."
-  },
-  {
-    id: "waterfront", city: "Alameda", county: "Alameda", area: "Alameda",
-    price: 1725000, beds: 3, baths: 2, size: "1,880", title: "Waterfront House",
-    description: "The deck opens onto a waterfront path. Across the Bay, the first lights of the city come on just as the sun slips behind the hills."
-  },
-  {
-    id: "redwoods", city: "Oakland", county: "Alameda", area: "Oakland Hills",
-    price: 1150000, beds: 2, baths: 2, size: "1,510", title: "Redwood A-Frame",
-    description: "A wall of glass rises to the peak of the roof. A sheltered deck looks out into the woods, and a sleeping loft sits above the living room."
-  },
-  {
-    id: "courtyard", city: "Walnut Creek", county: "Contra Costa", area: "Walnut Creek",
-    price: 2395000, beds: 5, baths: 4, size: "3,285", title: "Olive Courtyard",
-    description: "The kitchen and dining room open onto a stone courtyard. An old olive tree shades one end of the pool and frames the view from the main bedroom."
-  },
-  {
-    id: "north-berkeley", city: "Berkeley", county: "Alameda", area: "North Berkeley",
-    price: 1785000, beds: 4, baths: 2.5, size: "2,320", title: "Shingle Craftsman",
-    description: "A long porch runs along the front of this shingled home. Four bedrooms upstairs leave room downstairs for a library and a generous dining table."
-  }
-);
-
 const searchFilters = $("#search .filters");
 const stickyFilters = $(".filter-bar .filters");
 const feed = $("#grid");
@@ -125,9 +91,9 @@ for (const home of homes) {
   const [caption, ...views] = galleries[home.id];
   home.caption = caption;
   home.photos = [
-    { src: `../assets/home-${home.id}.webp`, alt: `${home.title} in ${home.area}` },
+    { src: `assets/home-${home.id}.webp`, alt: `${home.title} in ${home.area}` },
     ...views.map((alt, index) => {
-      const base = `gallery/${home.id}-${index + 1}`;
+      const base = `assets/gallery/${home.id}-${index + 1}`;
       return { src: base + ".webp", thumb: base + "-small.webp", alt };
     })
   ];
