@@ -7,7 +7,7 @@
 1. Try the Morning, Sunset and Dusk controls. Visitors who prefer reduced motion start with the scene paused.
 2. Choose **Buy a home** to reach the inline search. Filter by location, price, bedrooms and bathrooms. **Save my search** carries those filters into a buyer inquiry.
 3. Choose **Message me now** beside Valerie’s profile. The online indicator and connection are simulated. Type a question while connecting. After ten seconds a scripted assistant offers help. Choose **Use sample details**, **Save contact** and **View lead in CRM** to see the conversation in the demo inbox.
-4. Browse the 12 fictional homes. The sticky filters update the search above. Larger result sets repeat as you scroll. Turn off **Auto-load** to reach the footer.
+4. Browse the 12 fictional homes. After the fourth home, the chat bubble becomes a **Chat with me** tab along the right edge. On narrow screens it docks at the bottom, clear of the photo previews. It reopens the same conversation. The sticky filters update the search above. Larger result sets repeat as you scroll. Turn off **Auto-load** to reach the footer.
 5. Hover over a price or tap it to see a short description. Hover over the photo or focus the card to reveal four previews along the right edge. On touchscreens, the previews are always visible. Pick one to swap it with the main photo. Use the up and down arrow keys to move between previews.
 6. Choose **View details** to open the selected photo and browse all five views with the controls or left and right arrow keys. Choose **Send me more details** to attach a question to that home or **Request a tour** to share a showing preference.
 

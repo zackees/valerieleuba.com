@@ -6,9 +6,14 @@ let connectionTimer;
 
 const launcher = $(".chat-launch");
 function updateLauncher() {
-  launcher.classList.toggle("compact", window.scrollY > 80);
+  const fourth = feed.children[3];
+  const edge = fourth && fourth.getBoundingClientRect().bottom <= window.innerHeight;
+  launcher.classList.toggle("edge", Boolean(edge));
+  launcher.classList.toggle("compact", !edge && window.scrollY > 80);
 }
 window.addEventListener("scroll", updateLauncher, { passive: true });
+window.addEventListener("resize", updateLauncher);
+document.addEventListener("change", updateLauncher);
 updateLauncher();
 new IntersectionObserver(([entry]) => {
   launcher.hidden = entry.isIntersecting;
@@ -48,12 +53,12 @@ function openMessages(fresh = false) {
       <img src="valerie.webp" alt="">
       <div><h2 id="dialog-title">Valerie Leuba</h2><p class="message-status" role="status"></p></div>
     </div>
-    <p class="demo-label">Chat demo · Messages stay in this tab</p>
     <div class="thread">
+      <p class="demo-label">Demo chat · Messages stay in this tab</p>
       <div class="transcript" role="log" aria-label="Conversation"></div>
       <div class="prompts" hidden>
-        <button>Ask about a specific home</button>
-        <button>What are the next steps?</button>
+        <button>Ask about a home</button>
+        <button>Next steps</button>
       </div>
       <form class="contact-card" autocomplete="off" hidden>
         <strong>How can Valerie follow up?</strong>

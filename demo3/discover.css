@@ -295,36 +295,95 @@ footer { color: var(--text); background: #0b1014; padding-bottom: 90px }
 .chat-launch.compact { padding: 13px }
 .chat-launch.compact span, body:has(nav.open) .chat-launch { display: none }
 .chat-launch:hover { background: var(--hover) }
-.message-pane {
-  width: min(425px, 100%);
-  max-height: none;
-  height: 100dvh;
-  inset: 0 0 0 auto;
-  margin: 0;
-  border: none;
-  border-radius: 0;
-  box-shadow: -12px 0 60px #0005;
+.chat-launch .tab-shape { display: none }
+.chat-launch.edge {
+  inset: 50% 0 auto auto;
+  transform: translateY(-50%);
+  width: min(5vw, 58px);
+  height: 208px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #211b12;
+  font-size: 16px;
+  isolation: isolate;
 }
-.message-pane[open] { animation: slide-in .32s cubic-bezier(.2,.7,.2,1) }
-@keyframes slide-in { from { transform: translateX(100%) } }
-.message-pane::backdrop { background: #060b106b; backdrop-filter: blur(3px) }
-.message-pane .dismiss { z-index: 3 }
-.message-pane #panel { height: 100% }
-.messenger { display: flex; flex-direction: column; height: 100%; font-size: 15px }
-.message-heading { display: flex; align-items: center; gap: 15px; padding: 22px 60px 18px 22px }
-.message-heading img { width: 56px; border-radius: 50% }
-.message-heading #dialog-title { margin: 0; font-size: 29px }
-.message-status { color: var(--muted); font-size: 14px; display: flex; align-items: center; gap: 9px }
-.spinner { width: 15px; height: 15px; border-radius: 50%; border: 2px solid #ffffff38; border-top-color: var(--accent); animation: spin .9s linear infinite }
+.chat-launch.edge .tab-shape {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  fill: var(--accent);
+  stroke: none;
+  filter: drop-shadow(-5px 5px 16px #02070b50);
+}
+.chat-launch.edge:hover .tab-shape { fill: #ffe2b5 }
+.chat-launch.edge span { writing-mode: vertical-rl; transform: rotate(180deg) }
+.chat-launch.edge:focus-visible { outline-offset: -5px; outline-color: var(--surface) }
+body:has(.message-pane[open]) .chat-launch { visibility: hidden }
+
+/* Keep the blur separate from the native dialog so it can finish fading after close. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  transition: backdrop-filter 1s ease-in-out, background-color 1s ease-in-out;
+}
+body:has(.message-pane[open])::after {
+  background-color: #060b106b;
+  backdrop-filter: blur(3px);
+  transition-duration: 2s;
+}
+.message-pane::backdrop { background: transparent; backdrop-filter: none }
+.message-pane:not([open]) { pointer-events: none }
+.message-pane {
+  --gap: clamp(10px, 2vw, 28px);
+  --bottom: max(var(--gap), env(safe-area-inset-bottom));
+  position: fixed;
+  width: min(398px, 100% - 2 * var(--gap));
+  max-height: none;
+  height: fit-content;
+  inset: auto var(--gap) var(--bottom) auto;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 22px 72px #0007, 0 2px 10px #0004;
+}
+.message-pane .dismiss { top: 15px; right: 14px; z-index: 3 }
+.messenger {
+  display: flex;
+  flex-direction: column;
+  max-height: min(580px, 80dvh);
+  font-size: 15px;
+}
+.message-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 60px 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.message-heading img { width: 44px; border-radius: 50% }
+.message-heading #dialog-title { margin: 0; font-size: 26px }
+.message-status { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 8px }
+.spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #ffffff38; border-top-color: var(--accent); animation: spin .9s linear infinite }
 @keyframes spin { to { transform: rotate(360deg) } }
-.demo-label { padding: 9px; text-align: center; background: var(--sand); font-size: 13px; color: var(--muted) }
-.thread { flex: 1; overflow: auto; min-height: 0; padding: 22px }
-.transcript { display: flex; flex-direction: column; gap: 12px }
-.transcript p { max-width: 92%; padding: 12px 16px; border-radius: 18px 18px 18px 4px; overflow-wrap: anywhere }
+.demo-label { text-align: center; margin-bottom: 12px; font-size: 12px; color: var(--muted) }
+.thread { overflow-y: auto; overscroll-behavior: contain; padding: 12px 16px 6px; scrollbar-width: thin }
+.transcript { display: flex; flex-direction: column; gap: 10px }
+.transcript p { max-width: 94%; padding: 10px 14px; border-radius: 18px 18px 18px 8px; overflow-wrap: anywhere }
 .assistant { background: #2a353e }
-.transcript .visitor { align-self: flex-end; border-radius: 18px 18px 4px; color: #211b12; background: var(--accent) }
+.transcript .visitor { align-self: flex-end; border-radius: 18px 18px 8px; color: #211b12; background: var(--accent) }
 .transcript .receipt { align-self: center; padding: 4px; color: var(--muted); font-size: 13px }
-.prompts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px }
+.prompts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px }
 .prompts button, .save-contact, .composer button {
   border-radius: 24px;
   background: var(--accent);
@@ -332,22 +391,58 @@ footer { color: var(--text); background: #0b1014; padding-bottom: 90px }
   padding: 10px 16px;
   font-weight: 600;
 }
-.prompts button { font-size: 14px; border: 1px solid var(--accent); color: var(--accent); background: transparent }
-.contact-card { margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; padding: 16px; gap: 10px }
-.contact-card input { height: 42px; min-height: 42px }
-.contact-card div, .message-tools { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 14px }
-.message-tools { padding: 12px 22px }
-.message-tools button, .contact-card .sample { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
+.prompts button { padding: 9px 12px; font-size: 14px; border: 1px solid var(--accent); color: var(--accent); background: transparent }
+.contact-card {
+  grid-template-columns: 2fr 3fr;
+  gap: 10px;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+}
+.contact-card strong, .contact-card div { grid-column: 1 / -1 }
+.contact-card input { height: 42px; min-height: 42px; border-radius: 10px }
+.contact-card div, .message-tools { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 14px }
+.message-tools { padding: 0 18px 2px }
+.message-tools button, .contact-card .sample { color: var(--accent); min-height: 40px; font-size: 13px }
+.message-tools button:hover, .contact-card .sample:hover { text-decoration: underline; text-underline-offset: 3px }
 .composer {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 15px 18px max(18px, env(safe-area-inset-bottom));
-  border-top: 1px solid var(--line);
+  padding: 4px;
+  margin: 0 12px 12px;
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  background: var(--sand);
 }
-.composer input { border-radius: 26px; padding-inline: 18px; background: var(--sand) }
+.composer:focus-within { border-color: var(--accent) }
+.composer input { height: 44px; min-height: 44px; border-radius: 24px; padding: 0 12px; border: 0; background: transparent }
+.composer input:focus { outline: none }
 .composer input, .contact-card input { font-size: 16px }
-.composer button { height: 46px }
+.composer button { height: 44px; padding: 0 18px }
+@media (min-width: 900px) {
+  body:has(.chat-launch.edge) .message-pane { inset-block: 0; margin-block: auto }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .message-pane {
+    transform-origin: right bottom;
+    transform: translateX(calc(100% + var(--gap))) rotate(2deg);
+    opacity: 0;
+    transition: transform .38s ease-in, opacity .38s ease-in, display .38s, overlay .38s;
+    transition-behavior: allow-discrete;
+  }
+  .message-pane[open] {
+    opacity: 1;
+    transform: none;
+    transition-duration: .65s;
+    transition-timing-function: cubic-bezier(.18,.75,.25,1);
+  }
+  @starting-style {
+    .message-pane[open] { transform: translateX(calc(100% + var(--gap))) rotate(2deg); opacity: 0 }
+  }
+  .chat-launch.edge { animation: reveal-tab .4s ease-out }
+}
+@keyframes reveal-tab { from { translate: 100% 0 } }
 @media (max-width: 1130px) {
   .filter-bar .wrap { gap: 10px }
   .filter-bar select { padding-inline: 5px }
@@ -404,13 +499,43 @@ footer { color: var(--text); background: #0b1014; padding-bottom: 90px }
   .filter-bar select { padding-inline: 6px; font-size: 14px }
   .feed-home { scroll-margin-top: 145px }
 }
+/* Below desktop width, dock the tab at the bottom to clear the thumbnail rail. */
+@media (max-width: 899px) {
+  .chat-launch.edge {
+    inset: auto 12px env(safe-area-inset-bottom) auto;
+    width: 170px;
+    height: 48px;
+    transform: none;
+    flex-direction: row;
+    font-size: 14px;
+    gap: 7px;
+  }
+  .chat-launch.edge .tab-shape { width: 48px; height: 170px; inset: 50% auto auto 50%; transform: translate(-50%, -50%) rotate(90deg) }
+  .chat-launch.edge span { writing-mode: horizontal-tb; transform: none }
+}
 @media (max-width: 400px) {
   .discovery .button { gap: 8px; padding: 0 14px }
   .discovery .link, .online { font-size: 13px }
-  .message-heading img { width: 42px }
-  .message-heading { padding-left: 14px; gap: 10px }
-  .message-heading #dialog-title { font-size: 25px }
+  .message-heading img { width: 36px }
+  .message-heading { padding-inline: 12px 50px; gap: 9px }
+  .message-heading #dialog-title { font-size: 23px }
+  .message-pane .dismiss { top: 13px; right: 9px }
+  .prompts button { font-size: 13px; padding-inline: 9px }
+  .contact-card { grid-template-columns: 1fr; padding: 12px }
+  .contact-card .save-contact { padding-inline: 12px; font-size: 13px }
+}
+@media (max-width: 365px) {
+  .chat-launch.edge { width: 126px; right: 6px; font-size: 13px }
+  .chat-launch.edge .tab-shape { height: 126px }
+  .chat-launch.edge svg:not(.tab-shape) { display: none }
+}
+@media (max-height: 500px) {
+  .messenger { max-height: calc(100dvh - var(--bottom) - var(--gap) - 2px) }
+  .message-heading { padding-block: 7px }
+  .message-pane .dismiss { top: 9px }
+  .thread { padding-block: 6px }
+  .composer { margin-bottom: 6px }
 }
 @media (prefers-reduced-motion: reduce) {
-  .message-pane[open], .spinner { animation: none }
+  .spinner { animation: none }
 }
