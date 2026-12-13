@@ -79,3 +79,83 @@ A diptych sheet consisting of two independent premium editorial residential arch
 ### [`assets/home-courtyard.webp`](assets/home-courtyard.webp) and [`assets/home-north-berkeley.webp`](assets/home-north-berkeley.webp)
 
 A diptych sheet consisting of two independent premium editorial residential architecture photos. Portrait 3:4 image divided into exactly two equal horizontal landscape photographs, the top half 3:2 photo of one property, bottom half 3:2 photo of a different property. Seam precisely halfway, no frame, absolutely no gutters, text, watermarks, people, traffic, or signs. Architectural Digest quality professional real estate photography of homes of the San Francisco East Bay. Natural lived-in beautiful details, warm filmic highlights and deep soft shadows, an intriguing landscape composition for each. TOP: Handmade modern white stucco California courtyard home in Walnut Creek, flat facade with garden paths, stone textures, olive tree reflecting in a small rectangular blue pool and taupe umbrellas. BOTTOM: Elegant two-story shingled Craftsman Berkeley home with a broad porch, greenery in foreground, brick and wooden detailing, late afternoon light.
+
+## Demo three photo galleries
+
+Each of the twelve fictional homes has its own gallery. The built-in image generator received the original listing photo as a reference for that home, along with the shared prompt below followed by the individual scene description. Each result was a 2 × 2 sheet. The four views are numbered in reading order from the top left. Each was center-cropped to 720 × 480 pixels and exported to [the gallery](demo3/gallery) as WebP, with a 240 × 160 preview ending in `-small.webp`.
+
+### Shared prompt
+
+Create one photorealistic real-estate gallery sheet for a property in the East Bay, California. The attached photo is the original listing photo, the sole property reference. Photograph four NEW views of this exact same home in a single seamless 2 by 2 rectangular grid. Landscape sheet 3:2, four equal landscape photographs meeting at exactly the center. Each quadrant is one independent full-bleed image, with absolutely NO borders, gaps, divider lines, lettering, text, people, logos, or watermarks. Do not repeat the reference itself. Match all architectural details, finishes, scale, setting, planting, and natural light of the original. A warm, polished interiors editorial with lived-in details, subtle texture, restrained staging, realistic room sizes, natural shadows, straight verticals, eye-height architectural photography with a 28 mm lens. Each view has a distinct composition with its focal point near center.
+
+### Spanish Revival
+
+[Reference](assets/home-berkeley.webp) · [View 1](demo3/gallery/berkeley-1.webp) · [View 2](demo3/gallery/berkeley-2.webp) · [View 3](demo3/gallery/berkeley-3.webp) · [View 4](demo3/gallery/berkeley-4.webp)
+
+Berkeley Hills Spanish Revival with cream stucco, terracotta roof, dark bronze windows, Mediterranean planting and magenta bougainvillea. Upper left, a vaulted plaster living room with dark exposed beams, a graceful hearth and arched windows framing the distant blue Bay. Upper right, sunny Spanish kitchen with pale oak cabinetry, restrained hand-painted tile and terracotta floor. Lower left, dining room with French doors to the planted courtyard. Lower right, a rear view terrace high in the hills with a pair of chairs, an olive tree, flowering vine and the blue Bay in the distance.
+
+### Oak Grove Modern
+
+[Reference](assets/home-lafayette.webp) · [View 1](demo3/gallery/lafayette-1.webp) · [View 2](demo3/gallery/lafayette-2.webp) · [View 3](demo3/gallery/lafayette-3.webp) · [View 4](demo3/gallery/lafayette-4.webp)
+
+Lafayette low midcentury modern home under a massive oak. Match the honey cedar, gently raked roof, thin black glazing and rough pale stone. Upper left, inside the living room looking across the stone hearth through the glass toward the oak. Upper right, warm walnut and pale stone kitchen with a long peninsula and a clerestory. Lower left, the tranquil main bedroom framed by a wood ceiling, looking into native grasses. Lower right, back patio dining under a spreading oak looking toward the glazed rear of this same house.
+
+### Island Victorian
+
+[Reference](assets/home-alameda.webp) · [View 1](demo3/gallery/alameda-1.webp) · [View 2](demo3/gallery/alameda-2.webp) · [View 3](demo3/gallery/alameda-3.webp) · [View 4](demo3/gallery/alameda-4.webp)
+
+Alameda powder blue Victorian, crisp white gingerbread trim, elegant tall windows. Upper left, a luminous front parlor with a bay window and oak floors. Upper right, pale blue inset cabinet kitchen with brass hardware and small center island. Lower left, a serene upstairs bedroom with an angled bay window among the trees. Lower right, a view from the wooden front porch with two wicker chairs looking down the tree lined street, showing the distinctive historic white trim.
+
+### Garden Craftsman
+
+[Reference](assets/home-oakland.webp) · [View 1](demo3/gallery/oakland-1.webp) · [View 2](demo3/gallery/oakland-2.webp) · [View 3](demo3/gallery/oakland-3.webp) · [View 4](demo3/gallery/oakland-4.webp)
+
+Rockridge sage-green Craftsman bungalow, woodwork and brick details. Upper left, front living room with original honey oak built-ins, brick hearth and divided windows. Upper right, a breakfast nook with built-in bench and garden views in a small bright cream kitchen. Lower left, a bedroom with oak window casings and linen bed, ferns outside. Lower right, herb garden with raised planters and stepping stones looking to the back of the sage bungalow.
+
+### Valley Farmhouse
+
+[Reference](assets/home-walnut-creek.webp) · [View 1](demo3/gallery/walnut-creek-1.webp) · [View 2](demo3/gallery/walnut-creek-2.webp) · [View 3](demo3/gallery/walnut-creek-3.webp) · [View 4](demo3/gallery/walnut-creek-4.webp)
+
+Walnut Creek two-story white board and batten modern farmhouse with charcoal standing-seam roof, black steel windows and warm oak. Upper left, sunlit great room, large glazed doors to a sheltered patio, linen upholstery. Upper right, bright family kitchen with long oak island and hanging lanterns. Lower left, the upper floor home office with a peaked ceiling and views of oak trees. Lower right, patio with an outdoor table looking across turf toward the rear facade of the same home.
+
+### Hillside Retreat
+
+[Reference](assets/home-orinda.webp) · [View 1](demo3/gallery/orinda-1.webp) · [View 2](demo3/gallery/orinda-2.webp) · [View 3](demo3/gallery/orinda-3.webp) · [View 4](demo3/gallery/orinda-4.webp)
+
+Orinda hillside retreat with flat overhanging roof, redwood cladding, floor to ceiling glass and an oak valley below. Upper left, panoramic corner living room with warm wood ceiling looking through glass to hills. Upper right, small midcentury galley kitchen in teak with picture window. Lower left, main bedroom under the flat cedar roof, linen bed facing a canopy of trees through large windows. Lower right, the cantilevered rear deck with two lounge chairs overlooking golden hills and oaks.
+
+### Poppy Cottage
+
+[Reference](assets/home-richmond.webp) · [View 1](demo3/gallery/richmond-1.webp) · [View 2](demo3/gallery/richmond-2.webp) · [View 3](demo3/gallery/richmond-3.webp) · [View 4](demo3/gallery/richmond-4.webp)
+
+Small salmon-pink Spanish cottage in Richmond with sage door and colorful inset tile. Upper left, petite living room, wood casement window to the poppy garden, linen sofa. Upper right, small galley kitchen with sage cabinetry and hand-painted tiles. Lower left, airy compact bedroom with woven shade, plaster walls and one wood window. Lower right, the little terracotta entry terrace from the other direction, looking over a coffee table and two chairs toward the poppies, tile archway in foreground.
+
+### Bay Window Loft
+
+[Reference](assets/home-emeryville.webp) · [View 1](demo3/gallery/emeryville-1.webp) · [View 2](demo3/gallery/emeryville-2.webp) · [View 3](demo3/gallery/emeryville-3.webp) · [View 4](demo3/gallery/emeryville-4.webp)
+
+Double-height Emeryville loft with exposed red brick, honey oak floors, an open mezzanine, gridded steel windows and a glimpse of the Bay and harbor. Upper left, the reverse angle across the living space toward the steel stairs up to the mezzanine. Upper right, the kitchen against a brick wall, warm oak cabinets and stone island. Lower left, the open sleeping loft with a black metal railing overlooking the double-height lounge. Lower right, a writing desk and reading chair on the oak floor against a soaring steel bay-view window, cranes far away.
+
+### Waterfront House
+
+[Reference](assets/home-waterfront.webp) · [View 1](demo3/gallery/waterfront-1.webp) · [View 2](demo3/gallery/waterfront-2.webp) · [View 3](demo3/gallery/waterfront-3.webp) · [View 4](demo3/gallery/waterfront-4.webp)
+
+Waterfront House in Alameda with light blue gray horizontal siding and wood deck, soft pink sunset over the Bay. Upper left, inside the warmly lit living room looking out across the deck through open glass doors to open water. Upper right, a white and oak kitchen with an island and wide water view. Lower left, a cozy upstairs bedroom, windows wrapping the corner facing the Bay. Lower right, a close outdoor deck dining scene facing away from the house toward the water, silhouetted San Francisco skyline in the distance.
+
+### Redwood A-Frame
+
+[Reference](assets/home-redwoods.webp) · [View 1](demo3/gallery/redwoods-1.webp) · [View 2](demo3/gallery/redwoods-2.webp) · [View 3](demo3/gallery/redwoods-3.webp) · [View 4](demo3/gallery/redwoods-4.webp)
+
+Intimate Oakland Hills A-frame of redwood and glass surrounded by tall redwoods, ferns and dappled forest light. Upper left, the soaring triangular living room with dark beams, warm fireplace and glazed gable looking into the trees. Upper right, compact modern timber kitchen tucked beneath a sloping ceiling. Lower left, sleeping loft with a low bed beneath the steep wooden roof and triangular window. Lower right, view along the narrow wood deck beside the sloping A-frame with two lounge chairs in the redwoods.
+
+### Olive Courtyard
+
+[Reference](assets/home-courtyard.webp) · [View 1](demo3/gallery/courtyard-1.webp) · [View 2](demo3/gallery/courtyard-2.webp) · [View 3](demo3/gallery/courtyard-3.webp) · [View 4](demo3/gallery/courtyard-4.webp)
+
+Walnut Creek Mediterranean single-story home with pale plaster and steel casement doors, stone courtyard with rectangular pool and mature olive. Upper left, living room of pale plaster and linen, French doors open to the pool. Upper right, warm oak kitchen with pale stone island and view of the olive tree. Lower left, serene main bedroom with framed view to the quiet end of the pool. Lower right, reverse view at pool level from beneath the olive tree, through shaded courtyard dining area and toward plaster garden wall, lavender borders.
+
+### Shingle Craftsman
+
+[Reference](assets/home-north-berkeley.webp) · [View 1](demo3/gallery/north-berkeley-1.webp) · [View 2](demo3/gallery/north-berkeley-2.webp) · [View 3](demo3/gallery/north-berkeley-3.webp) · [View 4](demo3/gallery/north-berkeley-4.webp)
+
+North Berkeley two-story brown shingle Craftsman with cream trim, brick porch piers and a mature shade tree. Upper left, warmly lit reading library off the front porch with built-in bookcases and leather chair. Upper right, long dining room with exceptional oak wainscoting, a long table and a window seat in warm afternoon sun. Lower left, upstairs bedroom with wide wood casements, linen and leafy views. Lower right, a view down the long shaded porch with columns on red brick piers, wicker chair and a leafy street.

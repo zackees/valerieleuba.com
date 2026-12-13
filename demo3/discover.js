@@ -57,20 +57,149 @@ const fields = `
     ${[1,2,3,4].map(n => `<option value="${n}">${n}+ baths</option>`).join("")}
   </select></label>`;
 
+// Each caption is followed by the four alternate views in display order.
+const galleries = {
+  "berkeley": [
+    "A Berkeley Hills retreat with the Bay on the horizon.",
+    "Vaulted living room with a view of the Bay", "Oak kitchen with hand-painted tile",
+    "Dining room opening onto the courtyard", "Bougainvillea and a terrace overlooking the Bay"
+  ],
+  "lafayette": [
+    "Dinner outside under a sprawling Lafayette oak.",
+    "Living room with a stone fireplace", "Walnut kitchen with a stone island",
+    "Bedroom looking out onto the garden", "An outdoor table under the oak"
+  ],
+  "alameda": [
+    "Morning coffee on a shaded Alameda porch.",
+    "Victorian parlor with a bay window", "Blue kitchen with a marble island",
+    "Upstairs bedroom in the treetops", "Wicker chairs on the front porch"
+  ],
+  "oakland": [
+    "A sunny breakfast nook overlooking the herb garden.",
+    "Brick hearth with oak built-ins", "Kitchen with a window seat",
+    "Bedroom with oak window frames", "Raised herb beds behind the bungalow"
+  ],
+  "walnut-creek": [
+    "A kitchen island big enough for the whole family.",
+    "Living room opening onto the patio", "Kitchen with a long oak island",
+    "Upstairs office beneath a peaked ceiling", "Covered patio facing the lawn"
+  ],
+  "orinda": [
+    "A front-row seat to the changing light on the hills.",
+    "Corner living room with valley views", "Wood kitchen with a picture window",
+    "Bedroom with a view into the trees", "Rear deck above the valley"
+  ],
+  "richmond": [
+    "California poppies all the way to the front door.",
+    "Living room looking out to the garden", "Sage kitchen with patterned tile",
+    "Bedroom with a woven shade", "Terrace beside the garden"
+  ],
+  "emeryville": [
+    "Two stories of windows framing the Bay.",
+    "Brick loft with stairs to the mezzanine", "Kitchen with a stone island",
+    "Open sleeping loft", "Desk overlooking the water"
+  ],
+  "waterfront": [
+    "Watch the city lights come on across the water.",
+    "Living room opening onto the deck", "Kitchen with a water view",
+    "Upstairs bedroom at sunset", "Waterfront dining with the skyline beyond"
+  ],
+  "redwoods": [
+    "Fall asleep beneath the redwood canopy.",
+    "A-frame living room with a fireplace", "Timber kitchen beneath the sloping roof",
+    "Sleeping loft with a triangular window", "Deck in the redwoods"
+  ],
+  "courtyard": [
+    "An olive tree shades the far end of the pool.",
+    "Living room looking onto the pool", "Kitchen overlooking the courtyard",
+    "Main bedroom facing the pool", "Pool and dining terrace beneath an olive tree"
+  ],
+  "north-berkeley": [
+    "A library for quiet mornings, a long table for Sunday dinner.",
+    "Library just off the porch", "Long dining room with oak paneling",
+    "Upstairs bedroom with leafy views", "The shaded front porch"
+  ]
+};
+
+for (const home of homes) {
+  const [caption, ...views] = galleries[home.id];
+  home.caption = caption;
+  home.photos = [
+    { src: `../assets/home-${home.id}.webp`, alt: `${home.title} in ${home.area}` },
+    ...views.map((alt, index) => {
+      const base = `gallery/${home.id}-${index + 1}`;
+      return { src: base + ".webp", thumb: base + "-small.webp", alt };
+    })
+  ];
+}
+
+function previewLabel(photo) {
+  return "Preview photo — " + photo.alt;
+}
+
 function homeCard(home) {
   return `<li class="feed-home">
-    <button class="open-home" data-home="${home.id}">
-      <img src="../assets/home-${home.id}.webp" alt="${home.title}" loading="lazy" width="1086" height="716">
-      <span class="caption">
-        <span class="neighborhood">${home.area}, CA</span>
-        <span class="price">${money(home.price)}</span>
-        <span class="specs">${facts(home)}</span>
-      </span>
+    <button class="open-home" data-home="${home.id}" data-photo="0" aria-label="View details for ${home.title} in ${home.area}">
+      <img src="${home.photos[0].src}" alt="${home.photos[0].alt}" loading="lazy" width="1086" height="716">
       <span class="view-details">View details ${icon("out")}</span>
     </button>
+    <div class="caption">
+      <span class="neighborhood">${home.area}, CA</span>
+      <div class="price-window">
+        <button class="price-flip" aria-pressed="false" aria-label="${money(home.price)}. Show home highlight" aria-description="${home.caption}">
+          <span class="price">${money(home.price)}</span>
+          <em class="highlight">${home.caption}</em>
+        </button>
+      </div>
+      <span class="specs">${facts(home)}</span>
+    </div>
+    <div class="photo-rail" role="group" aria-label="More photos of ${home.title}">
+      ${home.photos.slice(1).map((photo, i) => `
+        <button data-preview="${i + 1}" aria-label="${previewLabel(photo)}">
+          <img src="${photo.thumb}" alt="" loading="lazy" width="240" height="160">
+        </button>`).join("")}
+    </div>
     ${favorite(home)}
   </li>`;
 }
+
+feed.addEventListener("keydown", event => {
+  const rail = event.target.closest(".photo-rail");
+  if (!rail || !["ArrowDown", "ArrowUp"].includes(event.key)) return;
+  event.preventDefault();
+  const buttons = $$("button", rail);
+  const step = event.key === "ArrowDown" ? 1 : -1;
+  buttons[(buttons.indexOf(event.target) + step + buttons.length) % buttons.length].focus();
+});
+
+// Keep each feed card independent when a home repeats further down the page.
+feed.addEventListener("click", event => {
+  const flip = event.target.closest(".price-flip");
+  if (flip) flip.setAttribute("aria-pressed", flip.getAttribute("aria-pressed") !== "true");
+
+  const preview = event.target.closest("[data-preview]");
+  if (!preview) return;
+  const card = preview.closest(".feed-home");
+  const main = $(".open-home", card);
+  const home = homes.find(item => item.id === main.dataset.home);
+  const slot = Number(preview.dataset.preview);
+  const previous = Number(main.dataset.photo);
+  const selected = previous === slot ? 0 : slot;
+  main.dataset.photo = selected;
+  const photo = home.photos[selected];
+  const image = $("img", main);
+  image.src = photo.src;
+  image.alt = photo.alt;
+  $("#notice").textContent = photo.alt;
+  // The original takes the selected view's slot, so it is always one tap away.
+  for (const button of $$("[data-preview]", card)) {
+    const index = Number(button.dataset.preview);
+    if (index !== selected && index !== previous) continue;
+    const next = home.photos[index === selected ? 0 : index];
+    $("img", button).src = next.thumb || next.src;
+    button.setAttribute("aria-label", previewLabel(next));
+  }
+});
 
 let matches = [];
 let cursor = 0;
