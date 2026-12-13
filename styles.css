@@ -469,3 +469,6 @@ dd { font-weight: 600; white-space: pre-line }
 .demo-return { display: inline-block; margin-right: 22px; font-size: 15px }
 .demo-grid a img { height: auto; border-radius: 2px }
 .demo-grid a span { padding-top: 8px }
+@media (max-width: 530px) {
+  .demo-grid a { width: calc(50% - 8px) }
+}
