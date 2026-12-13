@@ -443,3 +443,19 @@ dd { font-weight: 600; white-space: pre-line }
   :root { scroll-behavior: auto }
   *, *::before, *::after { transition: none !important }
 }
+
+.demo-selector { background: radial-gradient(ellipse at top, #fae6ba, var(--ivory) 72%) }
+.selector-mark { width: 64px; margin-bottom: 24px }
+.demo-selector h1 { font-size: clamp(48px, 8.5vw, 118px); margin-bottom: .41em }
+.demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px }
+.demo-card { border: 1px solid var(--line); border-radius: 15px; overflow: hidden; background: var(--ivory) }
+.demo-card img { aspect-ratio: 2.1; object-fit: cover }
+.demo-card > div { position: relative; padding: 22px 56px 22px 24px }
+.demo-card h2 { font-size: clamp(32px, 4vw, 56px) }
+.demo-card span { position: absolute; right: 22px; top: 22px; font-size: 24px }
+.demo-card:hover { border-color: var(--pine) }
+.demo-card p { color: var(--muted) }
+.demo-return { display: inline-block; margin-right: 22px; font-size: 15px }
+@media (max-width: 640px) {
+  .demo-grid { grid-template-columns: minmax(0, 1fr) }
+}
