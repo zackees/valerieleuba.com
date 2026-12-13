@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Valerie Leuba · East Bay Real Estate</title>
+  <meta name="description" content="Explore homes and plan your next move in Alameda and Contra Costa counties with Valerie Leuba. Interactive real estate prototype.">
+  <meta name="theme-color" content="#faf6ea">
+  <link rel="icon" href="../assets/sun.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <script defer src="../site.js"></script>
+</head>
+<body data-artwork="-painterly">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19M14 5l7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.7 5.3a5.6 5.6 0 0 0-7.9 0l-.8.9-.8-.9a5.6 5.6 0 0 0-7.9 7.9L12 21.7l8.7-8.5a5.6 5.6 0 0 0 0-7.9Z"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+  </svg>
+  <a class="skip" href="#homes">Skip to homes</a>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="scenery" aria-hidden="true">
+        <img class="scene current" src="../assets/berkeley-painterly.webp" alt="" fetchpriority="high">
+        <img class="scene" src="../assets/lafayette-painterly.webp" alt="" fetchpriority="low">
+        <img class="scene" src="../assets/alameda-painterly.webp" alt="" fetchpriority="low">
+      </div>
+      <header class="wrap">
+        <a class="brand" href="./"><img src="../assets/sun.svg" alt=""><span>Valerie Leuba<small>East Bay Real Estate</small></span></a>
+        <nav id="navigation" aria-label="Main">
+          <a href="#homes">Homes</a>
+          <button data-inquiry="buyer">Buy</button>
+          <button data-inquiry="seller">Sell</button>
+          <a href="#communities">Communities</a>
+          <a href="#about">Meet Valerie</a>
+        </nav>
+        <div class="tools">
+          <button class="saved" data-action="saved" aria-label="Saved homes"><svg><use href="#heart"/></svg><span hidden>0</span></button>
+          <button class="button primary" data-inquiry="talk">Let’s talk <svg><use href="#out"/></svg></button>
+          <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><svg><use href="#menu"/></svg></button>
+        </div>
+      </header>
+      <div class="intro wrap">
+        <p class="kicker">Alameda &amp; Contra Costa Counties</p>
+        <h1 id="headline">Find your place<br>in the <em>East Bay.</em></h1>
+        <div class="actions">
+          <button class="button primary" data-inquiry="buyer">Buy a home <svg><use href="#arrow"/></svg></button>
+          <button class="button secondary" data-inquiry="seller">Sell a home <svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="scene-bar wrap" role="group" aria-label="Illustrated East Bay locations">
+        <span class="location" aria-live="polite" aria-atomic="true"><svg><use href="#pin"/></svg><span>Berkeley Hills, CA</span></span>
+        <div class="controls">
+          <span class="index" aria-hidden="true"><span>01</span><i></i>03</span>
+          <button data-step="-1" aria-label="Previous landscape"><svg class="back"><use href="#arrow"/></svg></button>
+          <button data-step="1" aria-label="Next landscape"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="homes" class="wrap section" aria-labelledby="homes-heading">
+      <div class="section-head">
+        <h2 id="homes-heading">Featured homes</h2>
+        <button class="link" id="show-all" aria-expanded="false" aria-controls="grid">View all homes <svg><use href="#arrow"/></svg></button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="listing-note">
+        <p>Sample homes and prices for this demo. No live MLS listings.</p>
+        <button class="link" data-inquiry="buyer">Start a custom search <svg><use href="#out"/></svg></button>
+      </div>
+    </section>
+
+    <section id="communities" aria-labelledby="communities-heading">
+      <div class="wrap section places">
+        <div>
+          <p class="kicker">Community guide</p>
+          <h2 id="communities-heading">Around the <em>East Bay</em></h2>
+          <div id="guides"></div>
+        </div>
+        <img class="guide-scene" src="../assets/berkeley-painterly.webp" alt="" loading="lazy">
+      </div>
+    </section>
+
+    <section id="about" class="wrap section" aria-labelledby="about-heading">
+      <img src="../assets/sun.svg" loading="lazy" alt="">
+      <h2 id="about-heading">Meet <em>Valerie Leuba</em></h2>
+      <p>Valerie is the broker behind My Housing Wizard. She began her California real estate career in Los Angeles and has called the Bay Area home since 2008.</p>
+      <p>Looking for a sunny kitchen in Alameda or deciding what to fix before you sell in Lafayette? Start with the details that matter to you.</p>
+      <button class="button primary" data-inquiry="talk">Talk to Valerie <svg><use href="#out"/></svg></button>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div><strong>Valerie Leuba</strong><p>My Housing Wizard · California real estate broker · <a href="https://www2.dre.ca.gov/publicasp/pplinfo.asp?License_id=01352071">DRE #01352071</a></p></div>
+      <div><a class="demo-return" href="../">All demos</a> <button class="link" data-action="crm">Sierra CRM demo <svg><use href="#out"/></svg></button><p>Interactive prototype · No inquiries are sent.</p></div>
+    </div>
+  </footer>
+  <dialog aria-labelledby="dialog-title">
+    <button class="dismiss" aria-label="Close dialog"><svg><use href="#close"/></svg></button>
+    <div id="panel"></div>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Valerie Leuba · East Bay real estate
 
-[Visit the prototype](https://zackees.github.io/valerieleuba.com/) or [open the simulated CRM](https://zackees.github.io/valerieleuba.com/#crm).
+[Choose a demo](https://zackees.github.io/valerieleuba.com/). [Demo one](https://zackees.github.io/valerieleuba.com/demo1/) preserves the original landscape artwork. [Demo two](https://zackees.github.io/valerieleuba.com/demo2/) uses more loosely painted landscapes. Both include the same simulated CRM.
 
 ## Walk through a lead
 

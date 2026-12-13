@@ -104,7 +104,7 @@ const facts = home => `${home.beds} beds &nbsp; · &nbsp; ${home.baths} baths &n
 function listing(home) {
   return `<article class="home">
     <button class="listing" data-home="${home.id}">
-      <span class="picture"><img src="assets/home-${home.id}.webp" loading="lazy" alt="${home.title}"></span>
+      <span class="picture"><img src="../assets/home-${home.id}.webp" loading="lazy" alt="${home.title}"></span>
       <span class="price">${money(home.price)}</span>
       <span class="city">${home.area}, CA</span>
       <span class="facts">${facts(home)}</span>
@@ -130,13 +130,13 @@ $("#guides").innerHTML = featured.map((home, index) => `
   </details>`).join("");
 $$("details").forEach((guide, i) => {
   guide.ontoggle = () => {
-    if (guide.open) $(".guide-scene").src = `assets/${featured[i].id}.webp`;
+    if (guide.open) $(".guide-scene").src = `../assets/${featured[i].id}${document.body.dataset.artwork}.webp`;
   };
 });
 
 function showHome(home, fromSaved) {
   show(`<div class="detail-image">
-      <img src="assets/home-${home.id}.webp" alt="${home.title} in ${home.area}">
+      <img src="../assets/home-${home.id}.webp" alt="${home.title} in ${home.area}">
       ${favorite(home)}
     </div>
     <div class="content">
@@ -189,7 +189,7 @@ const inquiries = {
 const options = values => values.map(v => `<option>${v}</option>`).join("");
 
 function inquiryFields(type, home) {
-  if (type === "tour") return `<div class="selected-home"><img src="assets/home-${home.id}.webp" alt="">
+  if (type === "tour") return `<div class="selected-home"><img src="../assets/home-${home.id}.webp" alt="">
       <span><strong>${home.title}</strong><br>${home.area} · ${money(home.price)}</span></div>
       <label>Best time to visit<select name="time">${options(["Weekends", "Weekday mornings", "Weekday afternoons", "Flexible"])}</select></label>`;
   if (type === "talk") return `<label>I’m interested in<select name="intent">${options(["Buying", "Selling", "Buying and selling"])}</select></label>
