@@ -7,15 +7,16 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <title>Life in the East Bay · Valerie Leuba</title>
   <meta name="description" content="Explore homes and plan your next move in Alameda and Contra Costa counties with Valerie Leuba. Interactive real estate prototype.">
-  <meta name="theme-color" content="#1c2229">
+  <meta name="theme-color" content="#11161b">
   <link rel="icon" href="../assets/sun.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="light.css">
-  <link rel="stylesheet" href="../chat.css">
+  <link rel="stylesheet" href="discover.css">
   <script defer src="../site.js"></script>
-  <script defer src="../chat.js"></script>
+  <script defer src="discover.js"></script>
+  <script defer src="messages.js"></script>
   <script defer src="light.js"></script>
 </head>
 <body data-demo="3">
@@ -25,6 +26,10 @@
     <symbol id="heart" viewBox="0 0 24 24"><path d="M20.7 5.3a5.6 5.6 0 0 0-7.9 0l-.8.9-.8-.9a5.6 5.6 0 0 0-7.9 7.9L12 21.7l8.7-8.5a5.6 5.6 0 0 0 0-7.9Z"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="conversation" viewBox="0 0 24 24">
+      <path d="M21 11.5a9 9 0 0 1-9 9c-1.7 0-3.2-.4-4.5-1L3 21l1.4-4.8a9 9 0 1 1 16.6-4.7Z"/>
+      <path d="M8 12h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.5"/>
+    </symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
   </svg>
   <a class="skip" href="#homes">Skip to homes</a>
@@ -42,7 +47,7 @@
         <a class="brand" href="./"><span>Valerie Leuba<small>East Bay Real Estate</small></span></a>
         <nav id="navigation" aria-label="Main">
           <a href="#homes">Homes</a>
-          <button data-inquiry="buyer">For buyers</button>
+          <a href="#search">For buyers</a>
           <button data-inquiry="seller">For sellers</button>
           <a href="#about">Meet Valerie</a>
         </nav>
@@ -56,7 +61,7 @@
         <p>Alameda &amp; Contra Costa Counties</p>
         <h1 id="headline">Life in the <em>East Bay.</em></h1>
         <div class="actions">
-          <button class="button primary" data-inquiry="buyer">Buy a home <svg><use href="#arrow"/></svg></button>
+          <a class="button primary" href="#search">Buy a home <svg><use href="#arrow"/></svg></a>
           <button class="button secondary" data-inquiry="seller">Sell a home <svg><use href="#arrow"/></svg></button>
         </div>
       </div>
@@ -83,37 +88,67 @@
             Dusk
           </button>
         </div>
-        <a class="scroll" href="#homes">Explore homes <svg><use href="#arrow"/></svg></a>
+        <a class="scroll" href="#search">Explore homes <svg><use href="#arrow"/></svg></a>
       </div>
     </section>
 
-    <section id="homes" class="wrap section" aria-labelledby="homes-heading">
-      <div class="section-head">
-        <h2 id="homes-heading">Featured homes</h2>
-        <button class="link" id="show-all" aria-expanded="false" aria-controls="grid">View all homes <svg><use href="#arrow"/></svg></button>
-      </div>
-      <div class="grid" id="grid"></div>
-      <div class="listing-note">
-        <p>Sample homes and prices for this demo. No live MLS listings.</p>
-        <button class="link" data-inquiry="buyer">Start a custom search <svg><use href="#out"/></svg></button>
-      </div>
-    </section>
+    <div class="discovery wrap">
+      <section id="search" aria-labelledby="search-heading">
+        <h2 id="search-heading">Find your <em>home</em></h2>
+        <div class="filters" role="group" aria-label="Custom home search"></div>
+        <div class="search-actions">
+          <a href="#homes" class="button primary"><span id="see-count">See homes</span> <svg><use href="#arrow"/></svg></a>
+          <button class="link" data-inquiry="buyer">Save my search</button>
+        </div>
+      </section>
+      <section id="about" aria-labelledby="about-heading">
+        <div class="identity">
+          <img src="valerie.webp" width="260" height="260" alt="Valerie Leuba">
+          <div>
+            <h2 id="about-heading">Meet <em>Valerie</em></h2>
+            <p>Valerie Leuba · California broker</p>
+            <p>My Housing Wizard · DRE #01352071</p>
+          </div>
+        </div>
+        <p>Valerie has called the Bay Area home since 2008. Tell her who’s coming to Sunday dinner, and she’ll be right there with you figuring out where the long table goes.</p>
+        <div class="message-actions">
+          <button class="button message-now" data-message>
+            <svg aria-hidden="true"><use href="#conversation"/></svg> Message me now
+          </button>
+          <span class="online">Online · Demo</span>
+        </div>
+      </section>
+    </div>
 
-    <section id="about" aria-labelledby="about-heading">
-      <div class="story wrap">
-        <div class="story-picture">
-          <img src="morning.webp" alt="A sunlit terrace overlooking the Bay" loading="lazy">
+    <section id="homes" aria-labelledby="homes-heading">
+      <div class="wrap feed-heading">
+        <h2 id="homes-heading">East Bay <em>homes</em></h2>
+        <p>Sample homes repeat as you scroll</p>
+      </div>
+      <div class="filter-bar">
+        <div class="wrap">
+          <span id="result-count" role="status"></span>
+          <div class="filters" role="group" aria-label="Filter homes"></div>
+          <button class="clear-search">Reset</button>
+          <label class="include auto-load"><input type="checkbox" checked> Auto-load</label>
+          <button class="saved feed-saved" data-action="saved" aria-label="Show saved homes"><svg><use href="#heart"/></svg></button>
         </div>
-        <div class="story-copy">
-          <p class="kicker">My Housing Wizard</p>
-          <h2 id="about-heading">Meet <em>Valerie Leuba</em></h2>
-          <p>Valerie started her real estate career in Los Angeles and made the Bay Area home in 2008. She loves the moment a buyer walks in and knows exactly where the kitchen table will go.</p>
-          <p>When you’re selling, she wants to hear what you’ll miss most. That patch of afternoon sun in the garden might be what brings the next owner home.</p>
-          <button class="button primary" data-inquiry="talk">Talk to Valerie <svg><use href="#out"/></svg></button>
-        </div>
+      </div>
+      <ul id="grid" aria-label="Matching homes" role="list"></ul>
+      <div id="no-results" hidden>
+        <p>No sample homes match those filters.</p>
+        <button class="link clear-search">Clear filters</button>
+      </div>
+      <div class="feed-end">
+        <button id="more-homes" class="link">More homes <svg><use href="#arrow"/></svg></button>
+        <a href="#search" class="link">Back to search</a>
       </div>
     </section>
   </main>
+  <button class="chat-launch" aria-label="Chat with me now" data-message>
+    <svg aria-hidden="true"><use href="#conversation"/></svg>
+    <span>Chat with me now</span>
+  </button>
   <footer>
     <div class="wrap">
       <div><strong>Valerie Leuba</strong><p>My Housing Wizard · California real estate broker · <a href="https://www2.dre.ca.gov/publicasp/pplinfo.asp?License_id=01352071">DRE #01352071</a></p></div>

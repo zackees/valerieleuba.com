@@ -140,16 +140,18 @@ function listing(home) {
     ${favorite(home)}
   </article>`;
 }
-const featuredHeading = $("#homes-heading").textContent;
-$("#grid").innerHTML = featured.map(listing).join("");
-$("#show-all").onclick = e => {
-  const button = e.currentTarget;
-  const expand = button.getAttribute("aria-expanded") === "false";
-  button.setAttribute("aria-expanded", expand);
-  button.innerHTML = (expand ? "Show featured" : "View all homes") + icon("arrow");
-  $("#homes-heading").textContent = expand ? "All homes" : featuredHeading;
-  $("#grid").innerHTML = (expand ? homes : featured).map(listing).join("");
-};
+if ($("#show-all")) {
+  const featuredHeading = $("#homes-heading").textContent;
+  $("#grid").innerHTML = featured.map(listing).join("");
+  $("#show-all").onclick = e => {
+    const button = e.currentTarget;
+    const expand = button.getAttribute("aria-expanded") === "false";
+    button.setAttribute("aria-expanded", expand);
+    button.innerHTML = (expand ? "Show featured" : "View all homes") + icon("arrow");
+    $("#homes-heading").textContent = expand ? "All homes" : featuredHeading;
+    $("#grid").innerHTML = (expand ? homes : featured).map(listing).join("");
+  };
+}
 
 const guides = $("#guides");
 if (guides) {
@@ -181,7 +183,8 @@ function showHome(home, fromSaved) {
         <textarea rows="2" maxlength="360" placeholder="Add a note for your shortlist or tour"></textarea>
       </label>` : ""}
       <div class="actions">
-        <button class="button primary" data-tour="${home.id}">Request a tour ${icon("arrow")}</button>
+        ${demo === "3" ? `<button class="button primary" data-info="${home.id}">Send me more details ${icon("arrow")}</button>` : ""}
+        <button class="${demo === "3" ? "link" : "button primary"}" data-tour="${home.id}">Request a tour ${icon("arrow")}</button>
         ${fromSaved ? '<button class="link" data-action="saved">Back to saved</button>' : ""}
       </div>
     </div>`, "detail");
@@ -223,15 +226,19 @@ function toggleSaved(home, button) {
 const inquiries = {
   buyer: { title: "Find your home", source: "Home search", action: "Save my search", task: "Review matching homes and set up a search alert." },
   seller: { title: "What’s my home worth?", source: "Home valuation", action: "Request a valuation", task: "Prepare comparable sales and arrange a valuation call." },
+  info: { title: "Request home details", source: "Property inquiry", action: "Send me more details", task: "Send property details and answer the buyer’s questions." },
   tour: { title: "Request a tour", source: "Property tour", action: "Request a tour", task: "Check availability and confirm a tour time." },
   talk: { title: "Let’s talk", source: "Contact form", action: "Send inquiry", task: "Review the message and arrange an introductory call." }
 };
 const options = values => values.map(v => `<option>${v}</option>`).join("");
 
 function inquiryFields(type, home) {
-  if (type === "tour") return `<div class="selected-home"><img src="../assets/home-${home.id}.webp" alt="">
-      <span><strong>${home.title}</strong><br>${home.area} · ${money(home.price)}</span></div>
-      <label>Best time to visit<select name="time">${options(["Weekends", "Weekday mornings", "Weekday afternoons", "Flexible"])}</select></label>`;
+  if (type === "tour" || type === "info") {
+    const property = `<div class="selected-home"><img src="../assets/home-${home.id}.webp" alt="">
+      <span><strong>${home.title}</strong><br>${home.area} · ${money(home.price)}</span></div>`;
+    if (type === "info") return `${property}<label>Questions for Valerie (optional)<textarea name="question" rows="2" maxlength="600"></textarea></label>`;
+    return `${property}<label>Best time to visit<select name="time">${options(["Weekends", "Weekday mornings", "Weekday afternoons", "Flexible"])}</select></label>`;
+  }
   if (type === "talk") return `<label>I’m interested in<select name="intent">${options(["Buying", "Selling", "Buying and selling"])}</select></label>
       <label>What’s on your mind?<textarea name="note" rows="3" required maxlength="600" placeholder="Tell Valerie about your plans"></textarea></label>`;
   const timing = `<label>When do you plan to ${type === "buyer" ? "buy" : "sell"}?<select name="time">${options(["Just exploring", "Within 3 months", "3–6 months", "6–12 months", "In a year or more"])}</select></label>`;
@@ -241,6 +248,7 @@ function inquiryFields(type, home) {
     </label>` : "";
     return `${memory}<label>Property address<input name="address" required maxlength="130" placeholder="Street, city, ZIP code"></label>${timing}`;
   }
+  if (demo === "3") return `<p class="saved-criteria"></p>${timing}`;
   return `<div class="fields">
     <label>Location<select name="area">${options(["East Bay", "Alameda County", "Contra Costa County", ...homes.map(h => h.city).sort()])}</select></label>
     <label>Max price<select name="budget"><option value="">Any price</option>
@@ -268,8 +276,12 @@ function showInquiry(type, home) {
   </div>`, "inquiry");
   const form = $("form", panel);
   const fields = form.elements;
+  const search = type === "buyer" && $("#search .filters");
+  if (search) {
+    $(".saved-criteria", panel).textContent = $$("select", search).map(select => select.selectedOptions[0].text).join(" · ");
+  }
   function updateMatches() {
-    if (type !== "buyer") return;
+    if (type !== "buyer" || search) return;
     const area = fields.area.value;
     const max = Number(fields.budget.value);
     const matches = homes.filter(h => [h.city, h.county + " County", "East Bay"].includes(area) && (!max || h.price <= max));
@@ -284,7 +296,7 @@ function showInquiry(type, home) {
     if (fields.memory && !fields.memory.value) fields.memory.value = "Watching the kids build forts under the oak tree.";
     if (fields.note) fields.note.value = "Could we talk about finding a home with a garden near the Bay?";
     if (fields.time) fields.time.selectedIndex = 1;
-    if (type === "buyer") {
+    if (type === "buyer" && !search) {
       fields.area.value = "Alameda County";
       fields.budget.value = "1750000";
     }
@@ -304,6 +316,9 @@ function showInquiry(type, home) {
       }
     }
     const data = Object.fromEntries(new FormData(form));
+    if (search) {
+      for (const select of $$("select", search)) data[select.name] = select.value;
+    }
     recordInquiry(type, home, data);
     showConfirmation(type);
   };
@@ -337,6 +352,9 @@ function recordInquiry(type, home, data) {
     details.set("Location", data.area);
     details.set("Max price", data.budget ? money(Number(data.budget)) : "Any price");
   }
+  if (data.beds) details.set("Bedrooms", data.beds + "+");
+  if (data.baths) details.set("Bathrooms", data.baths + "+");
+  if (data.question?.trim()) details.set("Question", data.question.trim());
   if (data.time) details.set(home ? "Tour preference" : "Timeline", data.time);
   if (data.note) details.set("Message", data.note);
   if (data.include) details.set("Saved homes", savedHomesSummary());
@@ -351,6 +369,7 @@ function showConfirmation(type) {
   const next = {
     buyer: "Valerie would review your criteria and set up personalized listing alerts.",
     seller: "Valerie would compare similar sales nearby and get in touch to discuss your home.",
+    info: "Valerie would send you the property details and answer your questions.",
     tour: "Valerie would check the showing schedule and reach out to confirm a time.",
     talk: "Valerie would review your message and follow up by email."
   };
@@ -444,10 +463,11 @@ function showCRM(index = 0) {
 document.addEventListener("click", event => {
   const button = event.target.closest("button, a");
   if (!button) return;
-  const { action, save, home, tour, inquiry } = button.dataset;
-  const property = homes.find(item => item.id === (save || home || tour));
+  const { action, save, home, tour, info, inquiry } = button.dataset;
+  const property = homes.find(item => item.id === (save || home || tour || info));
   if (save) toggleSaved(property, button);
   if (home) showHome(property, dialog.open && dialog.classList.contains("favorites"));
+  if (info) showInquiry("info", property);
   if (tour) showInquiry("tour", property);
   if (inquiry) showInquiry(inquiry);
   if (action === "saved") showSaved();
