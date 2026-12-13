@@ -167,27 +167,35 @@ footer { color: var(--text); background: #0b1014; padding-bottom: 90px }
 .price-flip:focus-visible { outline-offset: -3px }
 .price-flip[aria-pressed="true"] { --flipped: 1; width: 100% }
 .price-flip .price, .highlight {
-  transition: transform .46s cubic-bezier(.22,.68,.23,1), opacity .32s;
+  display: flex;
+  align-items: center;
+  height: 100%;
   pointer-events: none;
+  /* The middle third is opaque at rest. The outer thirds fade in opposite directions. */
+  mask-image: linear-gradient(transparent, black 33.333% 66.667%, transparent);
+  mask-size: 100% 300%;
+  mask-repeat: no-repeat;
+  mask-position: center calc(50% + 100% * var(--offset));
+  transform: translateY(calc(56% * var(--offset))) scaleY(var(--scale));
+  transition-property: transform, mask-position;
+  transition-duration: 920ms;
+  transition-timing-function: cubic-bezier(.32, .08, .56, 1);
 }
 .price-flip .price {
+  --offset: calc(-1 * var(--flipped));
+  --scale: calc(1 - var(--flipped));
   font-size: clamp(42px, 4vw, 68px);
   line-height: 1;
   padding-top: .12em;
-  transform-origin: center top;
-  transform: perspective(460px) translateY(calc(-120% * var(--flipped))) rotateX(calc(80deg * var(--flipped)));
-  opacity: calc(1 - var(--flipped));
 }
 .highlight {
+  --offset: calc(1 - var(--flipped));
+  --scale: var(--flipped);
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
   font: italic 400 clamp(25px, 2.55vw, 35px)/1.08 var(--display);
   letter-spacing: -.015em;
   text-wrap: balance;
-  transform: translateY(calc(105% * (1 - var(--flipped))));
-  opacity: var(--flipped);
 }
 .view-details {
   right: var(--inset);
