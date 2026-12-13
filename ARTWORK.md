@@ -52,27 +52,6 @@ Edit reference image, LOCK ALL camera positions, composition, framing, house, fu
 
 Edit reference image, LOCK ALL camera positions, composition, framing, house, furniture, vegetation, and shapes to reference precisely, pixel-perfect registration. This is a matched timelapse photograph. Change time and lighting ONLY. Maintain the Architectural Digest premium editorial architecture photography look. True photorealism rich color, gentle film warmth. 16:9 edge to edge same size; no people, no lettering, no graphics. Change sunset into a rich blue hour just before nightfall. The California sky is a gorgeous luminous gradient of deep navy blue to violet with a slim magenta and peach glow at the horizon. NO visible sun or moon. A handful of pinprick stars in the upper deep blue sky. Soft indigo glow in the Bay, sparkling tiny lights in cityscape and on bridge. The house is aglow from the warmth of its amber gold interior lighting, and the terrace bathed in warm light from that interior and reflecting the lamps. Foreground foliage in rich inky shadow with discreet pool of landscape lighting. Extraordinary atmosphere. Preserve all lamp shapes, windows, architecture, foliage, etc exactly as the reference.
 
-## Demo three bird flight
-
-The [offline Three.js renderer](tools/flight.mjs) produces two transparent WebP sheets. The [hero animation](demo3/light.js) plays them over the three photographs. It uses the same crop and scale as each image to keep the bird’s bill on the flowers through resizes. The entrance, feeding path, banking and flock timing are original animation.
-
-- **Gulls.** [gulls.webp](demo3/gulls.webp) contains two 32-frame views of an original low-poly gull. The shoulder, wrist and feathers change angle over the stroke. The rear view faces 10° left of the camera heading. At sunset the flock crosses toward the sun in profile. References include [Cornell’s Western Gull guide](https://www.allaboutbirds.org/guide/Western_Gull/id) and [research on wing shape in gliding gulls](https://pmc.ncbi.nlm.nih.gov/articles/PMC6364660/).
-- **Hummingbird.** [hummingbird.webp](demo3/hummingbird.webp) adapts “Ruby Throated Hummingbird” by [vinish.dev](https://vinish.dev/free-3d-models/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The renderer modifies the plumage, tucks the legs out of view, reposes the body, head and tail, and replaces the original wing motion. It renders six feeding postures with 20 motion-blurred wing phases each.
-- **Wing measurements.** The animation uses the stroke and deviation curves in figure 1H of [Hightower et al.’s hovering Anna’s hummingbird data](https://zenodo.org/records/4586751) ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The renderer interpolates 100 paired measurements, adapts them to the model’s wing joints and adds feather rotation. Playback uses 44 beats per second, based on the [accompanying study](https://lentinklab.com/wp-content/uploads/2023/12/2021-flapping-wing-acoustics-hummingbird-hum.pdf).
-
-### Regenerating the bird frames
-
-For artwork changes only, copy `tools/flight.mjs` into an empty working directory. Download the [original rigged model](https://vinish-models.pages.dev/parrots-and-tropical-birds/ruby-throated-hummingbird.glb) there as `hum.glb`. Run these commands in that directory.
-
-```sh
-npm install --no-save three@0.181.1 esbuild@0.28.2
-npx esbuild flight.mjs --bundle --outfile=birds.js
-printf '%s\n' '<!doctype html><meta charset="utf-8"><script defer src="birds.js"></script>' > index.html
-python -m http.server 8592 --bind 127.0.0.1
-```
-
-Open [the renderer](http://127.0.0.1:8592/) in Chromium with WebGL enabled. Save the two generated files to `demo3/`. The site itself has no build step.
-
 ## Demo four home tour
 
 The built-in image generator created the illustrated map and the California poppies. The route and interactive markers are drawn separately in the website.
