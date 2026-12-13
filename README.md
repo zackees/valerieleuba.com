@@ -2,14 +2,22 @@
 
 [Choose a demo](https://zackees.github.io/valerieleuba.com/). [Demo one](https://zackees.github.io/valerieleuba.com/demo1/) preserves the original landscape artwork. [Demo two](https://zackees.github.io/valerieleuba.com/demo2/) uses more loosely painted landscapes. [Demo three](https://zackees.github.io/valerieleuba.com/demo3/) follows the changing light at a Berkeley Hills home. [Demo four](https://zackees.github.io/valerieleuba.com/demo4/) leads an illustrated tour from Alameda to Lafayette. All four include a simulated CRM.
 
-## Try the guided chat
+## Explore Demo three
+
+1. Try the Morning, Sunset and Dusk controls. Visitors who prefer reduced motion start with the scene paused.
+2. Choose **Buy a home** to reach the inline search. Filter by location, price, bedrooms and bathrooms. **Save my search** carries those filters into a buyer inquiry.
+3. Choose **Message me now** beside Valerie’s profile. The online indicator and connection are simulated. Type a question while connecting. After ten seconds a scripted assistant offers help. Choose **Use sample details**, **Save contact** and **View lead in CRM** to see the conversation in the demo inbox.
+4. Scroll the feed of 12 fictional homes. The sticky filters also update the search above. Larger result sets repeat as you scroll. Turn off **Auto-load** to reach the footer. Open a home and choose **Send me more details** to attach a question to that property or **Request a tour** to share a showing preference.
+
+The portrait in [the profile and chat](demo3/valerie.webp) comes from [Valerie Leuba’s public Realtor.com profile](https://www.realtor.com/realestateagents/5b466856ccbf080014bb1e9b) ([original photo](https://ap.rdcpix.com/e304652660f04a17e6d5537636f1ee81a-e2173968192rd-w260_h260.webp)). See [artwork notes](ARTWORK.md) for the generated home images.
+
+## Try the guided chat in Demo four
 
 1. On Demo four, pick a map pin, open the sample home, tap its heart and enter a note. Close the property.
 2. Choose **Chat with me now**. Pick an interest, use the sample details and select **Start chat**. The demo inbox captures the first name, email, interest, active map stop and any included favorites immediately.
 3. Use **View lead in CRM** to see the lead before answering another question. Close the inbox and reopen chat to continue. Each answer updates the same lead. **New chat** starts a separate inquiry.
-4. Demo three has the same chat. Try the Morning, Sunset and Dusk controls and pause or resume automatic playback. Visitors who prefer reduced motion start with the scene paused.
 
-## Walk through a lead
+## Walk through a lead in Demo one or two
 
 1. Tap the heart on a featured home. Choose **Buy a home** and **Use sample details**. Change the county or price to see how many of the six sample homes match.
 2. Choose **Save my search** and then **View lead in CRM**. Check the source, assignment, budget, saved home and follow-up task. Mark the task complete.
