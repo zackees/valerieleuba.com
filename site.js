@@ -8,20 +8,17 @@ const homes = [
   {
     id: "berkeley", city: "Berkeley", county: "Alameda", area: "Berkeley Hills",
     price: 1595000, beds: 3, baths: 2, size: "2,140", title: "Spanish Revival",
-    description: "A tiled roof, arched windows and a bougainvillea-framed entrance give this hillside home its character. The dining room opens onto a sheltered courtyard.",
-    guide: "Winding streets climb toward Tilden Regional Park. Look for hillside gardens, old stucco houses and west-facing windows that catch the last light over the Bay."
+    description: "A tiled roof, arched windows and a bougainvillea-framed entrance give this hillside home its character. The dining room opens onto a sheltered courtyard."
   },
   {
     id: "lafayette", city: "Lafayette", county: "Contra Costa", area: "Lafayette",
     price: 2145000, beds: 4, baths: 3, size: "2,810", title: "Oak Grove Modern",
-    description: "A spreading oak shades the lawn of this single-story home. Cedar beams and a stone fireplace anchor a living room that looks out through full-height windows.",
-    guide: "Follow the Lafayette–Moraga Trail through the valley, then head downtown for lunch. Beyond the main streets, midcentury ranches sit under mature oaks."
+    description: "A spreading oak shades the lawn of this single-story home. Cedar beams and a stone fireplace anchor a living room that looks out through full-height windows."
   },
   {
     id: "alameda", city: "Alameda", county: "Alameda", area: "Alameda",
     price: 1375000, beds: 3, baths: 2.5, size: "1,925", title: "Island Victorian",
-    description: "An open front porch leads into tall rooms with generous bay windows. Upstairs, three bedrooms look out over the treetops and a cottage garden.",
-    guide: "Victorian porches and leafy sidewalks give way to open views across the water. Take a bike ride past the shops on Park Street or walk along Crown Beach."
+    description: "An open front porch leads into tall rooms with generous bay windows. Upstairs, three bedrooms look out over the treetops and a cottage garden."
   },
   {
     id: "oakland", city: "Oakland", county: "Alameda", area: "Rockridge",
@@ -37,23 +34,47 @@ const homes = [
     id: "orinda", city: "Orinda", county: "Contra Costa", area: "Orinda",
     price: 1495000, beds: 3, baths: 2, size: "2,055", title: "Hillside Retreat",
     description: "A stone path lined with grasses leads to a wood-clad hillside retreat. Wide windows frame the rolling hills from the kitchen and living room."
+  },
+  {
+    id: "richmond", city: "Richmond", county: "Contra Costa", area: "Richmond",
+    price: 785000, beds: 2, baths: 1, size: "1,105", title: "Poppy Cottage",
+    description: "A path through a native garden leads to a tiled archway. The front terrace has room for two chairs and a morning pot of coffee."
+  },
+  {
+    id: "emeryville", city: "Emeryville", county: "Alameda", area: "Emeryville",
+    price: 865000, beds: 1, baths: 1.5, size: "1,320", title: "Bay Window Loft",
+    description: "A double-height living room looks out over the water. Exposed brick, oak floors and steel windows recall the building’s industrial roots."
+  },
+  {
+    id: "waterfront", city: "Alameda", county: "Alameda", area: "Alameda",
+    price: 1725000, beds: 3, baths: 2, size: "1,880", title: "Waterfront House",
+    description: "The deck opens onto a waterfront path. Across the Bay, the first lights of the city come on just as the sun slips behind the hills."
+  },
+  {
+    id: "redwoods", city: "Oakland", county: "Alameda", area: "Oakland Hills",
+    price: 1150000, beds: 2, baths: 2, size: "1,510", title: "Redwood A-Frame",
+    description: "A wall of glass rises to the peak of the roof. A sheltered deck looks out into the woods, and a sleeping loft sits above the living room."
+  },
+  {
+    id: "courtyard", city: "Walnut Creek", county: "Contra Costa", area: "Walnut Creek",
+    price: 2395000, beds: 5, baths: 4, size: "3,285", title: "Olive Courtyard",
+    description: "The kitchen and dining room open onto a stone courtyard. An old olive tree shades one end of the pool and frames the view from the main bedroom."
+  },
+  {
+    id: "north-berkeley", city: "Berkeley", county: "Alameda", area: "North Berkeley",
+    price: 1785000, beds: 4, baths: 2.5, size: "2,320", title: "Shingle Craftsman",
+    description: "A long porch runs along the front of this shingled home. Four bedrooms upstairs leave room downstairs for a library and a generous dining table."
   }
+
 ];
-const mapStops = $$(".marker[data-stop]");
-const featured = mapStops.length
-  ? mapStops.map(pin => homes.find(home => home.id === pin.dataset.stop))
-  : homes.slice(0, 3);
 const saved = new Set();
-const demo = document.body.dataset.demo;
-const leadKey = demo && `valerie-demo-${demo}-leads`;
+// Keep existing tab sessions when visitors follow a link to the old page.
+const leadKey = "valerie-demo-3-leads";
 const leads = restoreLeads();
-const homeNotes = new Map();
 const dialog = $("dialog");
 const panel = $("#panel");
 
-// The newer prototypes keep the inbox in the current browser tab across reloads.
 function restoreLeads() {
-  if (!leadKey) return [];
   try {
     const records = JSON.parse(sessionStorage.getItem(leadKey) || "[]");
     return records.map(record => ({ ...record, details: new Map(record.details) }));
@@ -63,7 +84,6 @@ function restoreLeads() {
 }
 
 function storeLeads() {
-  if (!leadKey) return;
   try {
     const records = leads.map(lead => ({ ...lead, details: [...lead.details] }));
     if (records.length) sessionStorage.setItem(leadKey, JSON.stringify(records));
@@ -96,16 +116,6 @@ $("header").addEventListener("focusout", e => {
   if ($("nav.open") && e.relatedTarget && !$("header").contains(e.relatedTarget)) setMenu(false);
 });
 
-let scene = 0;
-for (const control of $$("[data-step]")) {
-  control.onclick = () => {
-    scene = (scene + Number(control.dataset.step) + featured.length) % featured.length;
-    $$(".scene").forEach((img, i) => img.classList.toggle("current", i === scene));
-    $(".location span").textContent = featured[scene].area + ", CA";
-    $(".index span").textContent = String(scene + 1).padStart(2, "0");
-  };
-}
-
 function show(content, view) {
   panel.onkeydown = null;
   dialog.className = view;
@@ -133,7 +143,7 @@ const facts = home => `${home.beds} beds &nbsp; · &nbsp; ${home.baths} baths &n
 function listing(home) {
   return `<article class="home">
     <button class="listing" data-home="${home.id}">
-      <span class="picture"><img src="../assets/home-${home.id}.webp" loading="lazy" alt="${home.title}"></span>
+      <span class="picture"><img src="${home.photos[0].src}" loading="lazy" alt="${home.title}"></span>
       <span class="price">${money(home.price)}</span>
       <span class="city">${home.area}, CA</span>
       <span class="facts">${facts(home)}</span>
@@ -141,46 +151,17 @@ function listing(home) {
     ${favorite(home)}
   </article>`;
 }
-if ($("#show-all")) {
-  const featuredHeading = $("#homes-heading").textContent;
-  $("#grid").innerHTML = featured.map(listing).join("");
-  $("#show-all").onclick = e => {
-    const button = e.currentTarget;
-    const expand = button.getAttribute("aria-expanded") === "false";
-    button.setAttribute("aria-expanded", expand);
-    button.innerHTML = (expand ? "Show featured" : "View all homes") + icon("arrow");
-    $("#homes-heading").textContent = expand ? "All homes" : featuredHeading;
-    $("#grid").innerHTML = (expand ? homes : featured).map(listing).join("");
-  };
-}
-
-const guides = $("#guides");
-if (guides) {
-  guides.innerHTML = featured.map((home, index) => `
-    <details name="places" ${index === 0 ? "open" : ""}>
-      <summary>${home.area}</summary>
-      <p>${home.guide}</p>
-      <button class="link" data-home="${home.id}">Explore a local home ${icon("arrow")}</button>
-    </details>`).join("");
-  $$("details", guides).forEach((guide, i) => {
-    guide.ontoggle = () => {
-      if (guide.open) $(".guide-scene").src = `../assets/${featured[i].id}${document.body.dataset.artwork}.webp`;
-    };
-  });
-}
 
 function showHome(home, fromSaved, index = 0) {
-  const photo = home.photos?.[index] || {
-    src: `../assets/home-${home.id}.webp`, alt: `${home.title} in ${home.area}`
-  };
+  const photo = home.photos[index];
   show(`<div class="detail-image">
       <img src="${photo.src}" alt="${photo.alt}">
       ${favorite(home)}
-      ${home.photos ? `<div class="photo-controls" role="group" aria-label="Property photos">
+      <div class="photo-controls" role="group" aria-label="Property photos">
         <button aria-label="Previous photo" data-direction="-1">${icon("arrow")}</button>
         <span role="status">${index + 1} / ${home.photos.length}</span>
         <button aria-label="Next photo" data-direction="1">${icon("arrow")}</button>
-      </div>` : ""}
+      </div>
     </div>
     <div class="content">
       <p class="kicker">Sample home · ${home.area}</p>
@@ -188,38 +169,28 @@ function showHome(home, fromSaved, index = 0) {
       <p class="price">${money(home.price)}</p>
       <p class="facts">${facts(home)}</p>
       <p class="description">${home.description}</p>
-      ${demo === "4" ? `<label class="home-note">What caught your eye?
-        <textarea rows="2" maxlength="360" placeholder="Add a note for your shortlist or tour"></textarea>
-      </label>` : ""}
       <div class="actions">
-        ${demo === "3" ? `<button class="button primary" data-info="${home.id}">Send me more details ${icon("arrow")}</button>` : ""}
-        <button class="${demo === "3" ? "link" : "button primary"}" data-tour="${home.id}">Request a tour ${icon("arrow")}</button>
+        <button class="button primary" data-info="${home.id}">Send me more details ${icon("arrow")}</button>
+        <button class="link" data-tour="${home.id}">Request a tour ${icon("arrow")}</button>
         ${fromSaved ? '<button class="link" data-action="saved">Back to saved</button>' : ""}
       </div>
     </div>`, "detail");
-  if (home.photos) {
-    const image = $(".detail-image img", panel);
-    function stepPhoto(direction) {
-      index = (index + direction + home.photos.length) % home.photos.length;
-      const next = home.photos[index];
-      image.src = next.src;
-      image.alt = next.alt;
-      $(".photo-controls span", panel).textContent = `${index + 1} / ${home.photos.length}`;
-    }
-    for (const button of $$(".photo-controls button", panel)) {
-      button.onclick = () => stepPhoto(Number(button.dataset.direction));
-    }
-    panel.onkeydown = event => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key === "ArrowLeft") stepPhoto(-1);
-      if (event.key === "ArrowRight") stepPhoto(1);
-    };
+  const image = $(".detail-image img", panel);
+  function stepPhoto(direction) {
+    index = (index + direction + home.photos.length) % home.photos.length;
+    const next = home.photos[index];
+    image.src = next.src;
+    image.alt = next.alt;
+    $(".photo-controls span", panel).textContent = `${index + 1} / ${home.photos.length}`;
   }
-  const note = $(".home-note textarea", panel);
-  if (note) {
-    note.value = homeNotes.get(home) || "";
-    note.oninput = () => homeNotes.set(home, note.value);
+  for (const button of $$(".photo-controls button", panel)) {
+    button.onclick = () => stepPhoto(Number(button.dataset.direction));
   }
+  panel.onkeydown = event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === "ArrowLeft") stepPhoto(-1);
+    if (event.key === "ArrowRight") stepPhoto(1);
+  };
 }
 
 function showSaved() {
@@ -261,7 +232,7 @@ const options = values => values.map(v => `<option>${v}</option>`).join("");
 
 function inquiryFields(type, home) {
   if (type === "tour" || type === "info") {
-    const property = `<div class="selected-home"><img src="../assets/home-${home.id}.webp" alt="">
+    const property = `<div class="selected-home"><img src="${home.photos[0].src}" alt="">
       <span><strong>${home.title}</strong><br>${home.area} · ${money(home.price)}</span></div>`;
     if (type === "info") return `${property}<label>Questions for Valerie (optional)<textarea name="question" rows="2" maxlength="600"></textarea></label>`;
     return `${property}<label>Best time to visit<select name="time">${options(["Weekends", "Weekday mornings", "Weekday afternoons", "Flexible"])}</select></label>`;
@@ -270,18 +241,9 @@ function inquiryFields(type, home) {
       <label>What’s on your mind?<textarea name="note" rows="3" required maxlength="600" placeholder="Tell Valerie about your plans"></textarea></label>`;
   const timing = `<label>When do you plan to ${type === "buyer" ? "buy" : "sell"}?<select name="time">${options(["Just exploring", "Within 3 months", "3–6 months", "6–12 months", "In a year or more"])}</select></label>`;
   if (type === "seller") {
-    const memory = demo === "4" ? `<label>What will you miss most about living here?
-      <textarea name="memory" rows="2" maxlength="500" placeholder="The Sunday suppers on our back deck…"></textarea>
-    </label>` : "";
-    return `${memory}<label>Property address<input name="address" required maxlength="130" placeholder="Street, city, ZIP code"></label>${timing}`;
+    return `<label>Property address<input name="address" required maxlength="130" placeholder="Street, city, ZIP code"></label>${timing}`;
   }
-  if (demo === "3") return `<p class="saved-criteria"></p>${timing}`;
-  return `<div class="fields">
-    <label>Location<select name="area">${options(["East Bay", "Alameda County", "Contra Costa County", ...homes.map(h => h.city).sort()])}</select></label>
-    <label>Max price<select name="budget"><option value="">Any price</option>
-      ${[1000000,1250000,1500000,1750000,2000000,2500000].map(n => `<option value="${n}">${money(n)}</option>`).join("")}</select></label>
-    </div>${timing}
-    <p id="matches" aria-live="polite"></p>`;
+  return `<p class="saved-criteria"></p>${timing}`;
 }
 
 function showInquiry(type, home) {
@@ -307,28 +269,13 @@ function showInquiry(type, home) {
   if (search) {
     $(".saved-criteria", panel).textContent = $$("select", search).map(select => select.selectedOptions[0].text).join(" · ");
   }
-  function updateMatches() {
-    if (type !== "buyer" || search) return;
-    const area = fields.area.value;
-    const max = Number(fields.budget.value);
-    const matches = homes.filter(h => [h.city, h.county + " County", "East Bay"].includes(area) && (!max || h.price <= max));
-    $("#matches").textContent = matches.length ? `${matches.length} sample home${matches.length === 1 ? "" : "s"} match${matches.length === 1 ? "es" : ""} your search` : "No sample matches. You can still save this search.";
-  }
-  updateMatches();
-  form.onchange = updateMatches;
   $("#example").onclick = () => {
     fields.contact.value = type === "seller" ? "Jamie Chen" : "Alex Morgan";
     fields.email.value = type === "seller" ? "jamie@example.com" : "alex@example.com";
     if (fields.address) fields.address.value = "123 Sample Lane, Lafayette, CA 94549";
-    if (fields.memory && !fields.memory.value) fields.memory.value = "Watching the kids build forts under the oak tree.";
     if (fields.note) fields.note.value = "Could we talk about finding a home with a garden near the Bay?";
     if (fields.time) fields.time.selectedIndex = 1;
-    if (type === "buyer" && !search) {
-      fields.area.value = "Alameda County";
-      fields.budget.value = "1750000";
-    }
     form.dispatchEvent(new Event("input"));
-    updateMatches();
   };
   form.oninput = () => {
     for (const field of $$("input[required], textarea[required]", form)) field.setCustomValidity("");
@@ -352,10 +299,7 @@ function showInquiry(type, home) {
 }
 
 function savedHomesSummary() {
-  return [...saved].map(home => {
-    const note = homeNotes.get(home)?.trim();
-    return note ? `${home.title} — ${note}` : home.title;
-  }).join("\n");
+  return [...saved].map(home => home.title).join("\n");
 }
 
 function addLead({name, email, intent, source, task, details}) {
@@ -373,8 +317,6 @@ function recordInquiry(type, home, data) {
   const details = new Map();
   if (home) details.set("Property", `${home.title} · ${home.area} · ${money(home.price)}`);
   if (data.address) details.set("Property", data.address);
-  if (data.memory?.trim()) details.set("What they’ll miss", data.memory.trim());
-  if (homeNotes.get(home)?.trim()) details.set("What caught their eye", homeNotes.get(home).trim());
   if (data.area) {
     details.set("Location", data.area);
     details.set("Max price", data.budget ? money(Number(data.budget)) : "Any price");
@@ -416,7 +358,7 @@ function showCRM(index = 0) {
   show(`<div class="content">
     <p class="kicker">Sierra Interactive · Demo</p>
     <h2 id="dialog-title">Valerie’s lead inbox</h2>
-    <p class="description">Simulated CRM. ${leadKey ? "Leads stay in this tab." : "Refreshing clears all leads."} No messages are sent.</p>
+    <p class="description">Simulated CRM. Leads stay in this tab. No messages are sent.</p>
     ${lead ? `
       <div class="inbox">
         <div class="requests" aria-label="Inquiries"></div>
