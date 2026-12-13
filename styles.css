@@ -447,15 +447,13 @@ dd { font-weight: 600; white-space: pre-line }
 .demo-selector { background: #fff; color: #222 }
 .demo-grid {
   min-height: 100svh;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-content: center;
+  display: grid;
+  grid-template-columns: repeat(2, max(110px, 20vw));
+  place-content: center;
   gap: 16px;
   padding: 16px;
 }
 .demo-grid a {
-  width: clamp(110px, 20vw, 100%);
   min-height: 48px;
   display: grid;
   place-items: center;
@@ -470,5 +468,5 @@ dd { font-weight: 600; white-space: pre-line }
 .demo-grid a img { height: auto; border-radius: 2px }
 .demo-grid a span { padding-top: 8px }
 @media (max-width: 530px) {
-  .demo-grid a { width: calc(50% - 8px) }
+  .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
