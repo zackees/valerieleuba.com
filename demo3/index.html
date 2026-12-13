@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <title>Life in the East Bay · Valerie Leuba</title>
@@ -112,7 +112,7 @@
         </div>
         <p>Valerie has called the Bay Area home since 2008. Tell her who’s coming to Sunday dinner, and she’ll be right there with you figuring out where the long table goes.</p>
         <div class="message-actions">
-          <button class="button message-now" data-message>
+          <button class="button message-now" aria-haspopup="dialog" data-message>
             <svg aria-hidden="true"><use href="#conversation"/></svg> Message me now
           </button>
           <span class="online">Online · Demo</span>
@@ -145,9 +145,12 @@
       </div>
     </section>
   </main>
-  <button class="chat-launch" aria-label="Chat with me now" data-message>
+  <button class="chat-launch" aria-label="Chat with me" aria-haspopup="dialog" data-message>
+    <svg class="tab-shape" viewBox="0 0 60 216" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M61 0 Q58 5 49 8 L15 17 Q1 21 1 36 V180 Q1 195 15 199 L49 208 Q58 211 61 216 Z"/>
+    </svg>
     <svg aria-hidden="true"><use href="#conversation"/></svg>
-    <span>Chat with me now</span>
+    <span>Chat with me</span>
   </button>
   <footer>
     <div class="wrap">
